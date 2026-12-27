@@ -1,3 +1,5 @@
+<img align="right" src="packages/control/src/assets/agent-canvas-logo.png" width="104" height="104" alt="Agent Canvas logo">
+
 # Agent Canvas
 
 Agent Canvas is an agentic development environment (ADE) for macOS. Start
@@ -6,15 +8,32 @@ and review changes without switching between terminals.
 
 > **Project status — preserved for reference**
 >
-> We’re publishing this snapshot so others can study how Agent Canvas works,
-> fork it, and build on it. We’re no longer maintaining this version or
-> accepting pull requests. Issues are welcome for documenting known problems
-> and workarounds. Please don’t expect a response or a fix.
+> I’m keeping this snapshot here for anyone who wants to explore it or fork
+> it. I’m no longer maintaining it or accepting pull requests. Issues are
+> open for sharing known problems and workarounds.
 
 ![Six Claude Code and Codex sessions connected on a checkout redesign canvas](docs/media/session-canvas.png)
 
 *The screenshots and GIFs show the Agent Canvas interface with sample projects,
 hosts, and conversations.*
+
+## Why I built Agent Canvas
+
+I started building Agent Canvas in June 2026. I wanted to see what my coding
+agents were doing across machines, pass work from one session to another,
+and pick up on my desktop where I’d left off on my laptop. Some of that
+was missing from the tools I tried. Other parts were there, but I couldn’t
+rely on them day to day. So I built my own.
+
+Back then, the models needed so much supervision that steering
+agents and fixing their mistakes became a job in itself. Agent Canvas
+was a side project, and I couldn’t keep up with that work on my own. Once
+some of the ADEs that are popular today caught up with what I needed,
+I decided to stop.
+
+I still have a long list of things I want from an agentic system. I’ll
+probably build something new. Next time, I want to make it open source
+from day one, at a pace I can sustain.
 
 ## Features
 
