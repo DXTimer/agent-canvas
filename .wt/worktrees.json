@@ -1,0 +1,6 @@
+{
+  "setup-worktree": [
+    "bun install",
+    "bun --no-env-file packages/daemon/src/cli.ts env render development"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": "1.0.6",
+  "sha256": "REPLACE_WITH_VERIFIED_DMG_SHA256",
+  "canvasLicense": { "status": "pending", "evidence": "" },
+  "browser": { "status": "pending", "evidence": "" },
+  "tauri": { "status": "pending", "evidence": "" },
+  "claudeCode": {
+    "status": "pending",
+    "evidence": "Identify the actual Claude Code version, transport, and launch/continuation results."
+  },
+  "codex": {
+    "status": "pending",
+    "evidence": "Identify the actual Codex version, transport, and launch/continuation results."
+  },
+  "remoteHost": { "status": "pending", "evidence": "" },
+  "browserApproval": { "status": "pending", "evidence": "" },
+  "freshInstall": { "status": "pending", "evidence": "Use a Mac or VM without development tools." },
+  "migration": { "status": "pending", "evidence": "" },
+  "loginStartup": { "status": "pending", "evidence": "" },
+  "daemonRecovery": { "status": "pending", "evidence": "" },
+  "sparkleUpgrade": {
+    "status": "pending",
+    "evidence": "Identify both signed versions and the real installer result."
+  },
+  "activeWorkDeferral": { "status": "pending", "evidence": "" },
+  "signatureRejection": { "status": "pending", "evidence": "" },
+  "downloadRejection": {
+    "status": "pending",
+    "evidence": "Record a failed Sparkle download that leaves the existing app and data usable."
+  },
+  "activationRollback": {
+    "status": "pending",
+    "evidence": "Record failed activation and restoration of the compatible runtime/data pair before new work is admitted."
+  },
+  "dataRetention": { "status": "pending", "evidence": "" }
+}

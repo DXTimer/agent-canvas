@@ -1,0 +1,9 @@
+.git
+.pytest_cache
+.tmp
+data
+dist
+node_modules
+packages/control/dist
+**/.DS_Store
+**/*.log

@@ -1,0 +1,1251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+    },
+    "base64url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]*$"
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "string",
+          "maxLength": 8192
+        }
+      }
+    },
+    "consumer_context": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/consumer_context"
+    },
+    "manifest": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:canvas_trigger_manifest@1"
+    },
+    "output_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "id",
+        "version",
+        "digest",
+        "fields"
+      ],
+      "properties": {
+        "object": {
+          "const": "canvas_output_contract"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "digest": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/output_field"
+          }
+        }
+      }
+    },
+    "semantic_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "version",
+        "parts",
+        "constraints"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "object"
+        }
+      }
+    },
+    "claim": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/claim"
+    },
+    "poll_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "version",
+        "q",
+        "message_id",
+        "transport_id",
+        "fingerprint",
+        "received_at",
+        "received_at_ns",
+        "release_digest",
+        "release_id",
+        "body",
+        "body_sha256",
+        "body_length",
+        "headers",
+        "headers_sha256",
+        "policy_digest",
+        "claims",
+        "claims_digest",
+        "consumer_context",
+        "assertion",
+        "lease",
+        "retention_expires_at"
+      ],
+      "properties": {
+        "object": {
+          "const": "herald_message"
+        },
+        "version": {
+          "const": 3
+        },
+        "q": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service_instance_id",
+            "customer_id",
+            "endpoint_id",
+            "incarnation"
+          ],
+          "properties": {
+            "service_instance_id": { "type": "string" },
+            "customer_id": { "type": "string" },
+            "endpoint_id": { "type": "string" },
+            "incarnation": { "type": "string" }
+          }
+        },
+        "message_id": {
+          "type": "string",
+          "pattern": "^msg_[0-9a-f]{64}$"
+        },
+        "transport_id": {
+          "type": "string",
+          "pattern": "^trn_[0-9a-f]{64}$"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^fp_[0-9a-f]{64}$"
+        },
+        "received_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "received_at_ns": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/decimal"
+        },
+        "release_digest": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "release_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "body": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/base64url"
+        },
+        "body_sha256": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "body_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "headers": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/headers"
+        },
+        "headers_sha256": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "policy_digest": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "claims": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/claim"
+          }
+        },
+        "claims_digest": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+        },
+        "consumer_context": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/consumer_context"
+        },
+        "assertion": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:herald_ingress_assertion@2"
+        },
+        "lease": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lease_id", "lease_epoch", "leased_until"],
+          "properties": {
+            "lease_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "lease_epoch": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/decimal"
+            },
+            "leased_until": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "retention_expires_at": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object",
+    "version",
+    "routes",
+    "errors",
+    "precedence"
+  ],
+  "properties": {
+    "object": {
+      "const": "generic_webhook_api"
+    },
+    "version": {
+      "const": 1
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "method",
+          "path",
+          "request_schema",
+          "response_schema",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "GET",
+              "POST",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/v3/"
+          },
+          "request_schema": {
+            "type": "object",
+            "required": [
+              "type",
+              "additionalProperties",
+              "required",
+              "properties"
+            ]
+          },
+          "response_schema": {
+            "type": "object",
+            "required": [
+              "type",
+              "additionalProperties",
+              "required",
+              "properties"
+            ]
+          },
+          "status": {
+            "type": "object",
+            "required": [
+              "success",
+              "errors"
+            ],
+            "properties": {
+              "success": {
+                "type": "integer"
+              },
+              "errors": {
+                "type": "array"
+              }
+            }
+          },
+          "headers": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "precedence": {
+      "type": "array",
+      "minItems": 4
+    }
+  },
+  "routes": [
+    {
+      "id": "activate",
+      "method": "POST",
+      "path": "/v3/endpoints/{endpoint_id}/authorization/activate",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint_id",
+          "source_id",
+          "source_revision",
+          "release_id",
+          "release_digest",
+          "semantic_definition_digest",
+          "policy_digest",
+          "policy_revision",
+          "mode",
+          "audience",
+          "credential_ref",
+          "authorization_scope_id",
+          "idempotency_key",
+          "consumer_context"
+        ],
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^src_[a-z0-9_-]{1,63}$"
+          },
+          "source_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "release_id": {
+            "type": "string",
+            "pattern": "^rel_[a-z0-9_-]{1,63}$"
+          },
+          "release_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "policy_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "policy_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mode": {
+            "enum": [
+              "production",
+              "capture",
+              "manual_test"
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          },
+          "credential_ref": {
+            "type": "string",
+            "pattern": "^credential://[a-z0-9/_-]{1,128}$"
+          },
+          "authorization_scope_id": {
+            "type": "string",
+            "pattern": "^scope_[a-z0-9_-]{1,63}$"
+          },
+          "consumer_context": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/consumer_context"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          },
+          "semantic_definition_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "authorization_revision",
+          "etag",
+          "status"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_authorization"
+          },
+          "authorization_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "etag": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "staged",
+              "pending",
+              "succeeded",
+              "failed",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "etag_mismatch",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "If-Match": "required",
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "assertion_key_generate",
+      "method": "POST",
+      "path": "/v3/endpoints/{endpoint_id}/assertion-keys/generate",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint_id",
+          "idempotency_key"
+        ],
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "operation_id",
+          "kid",
+          "private_key_ref",
+          "status"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_assertion_key_operation"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "kid": {
+            "type": "string",
+            "pattern": "^hak_[a-z0-9][a-z0-9_-]{0,63}$"
+          },
+          "private_key_ref": {
+            "type": "string",
+            "pattern": "^secret://[a-z0-9/_-]{1,128}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "staged",
+              "pending",
+              "succeeded",
+              "failed",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "status": {
+        "success": 202,
+        "errors": [
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "assertion_key_install",
+      "method": "POST",
+      "path": "/v3/endpoints/{endpoint_id}/assertion-keys/install",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint_id",
+          "kid",
+          "public_key",
+          "key_version",
+          "ring_revision",
+          "state",
+          "issued_at",
+          "retire_at",
+          "revoked_at",
+          "invalidate_prior",
+          "idempotency_key"
+        ],
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          },
+          "kid": {
+            "type": "string",
+            "pattern": "^hak_[a-z0-9][a-z0-9_-]{0,63}$"
+          },
+          "public_key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "key_version": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "ring_revision": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "staged",
+              "active",
+              "retiring",
+              "revoked"
+            ]
+          },
+          "issued_at": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "retire_at": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "invalidate_prior": {
+            "type": "boolean"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "kid",
+          "key_version",
+          "ring_revision",
+          "status"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_assertion_key"
+          },
+          "kid": {
+            "type": "string"
+          },
+          "key_version": {
+            "type": "string"
+          },
+          "ring_revision": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "staged",
+              "pending",
+              "succeeded",
+              "failed",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "idempotency_conflict",
+          "invalid_key_ring"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "secret_recover",
+      "method": "POST",
+      "path": "/v3/endpoints/{endpoint_id}/secrets/recover",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint_id",
+          "operation_id",
+          "idempotency_key"
+        ],
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^op_[a-z0-9_-]{1,63}$"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "operation_id",
+          "secret",
+          "status"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_secret_recovery"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "staged",
+              "pending",
+              "succeeded",
+              "failed",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "secret_consumed",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "poll",
+      "method": "GET",
+      "path": "/v3/endpoints/{endpoint_id}/messages",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint_id"
+        ],
+        "properties": {
+          "endpoint_id": {
+            "type": "string",
+            "pattern": "^end_[a-z0-9_-]{1,63}$"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "data",
+          "has_more",
+          "queue_depth",
+          "lease_epoch"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_poll"
+          },
+          "data": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/poll_item"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "queue_depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "lease_epoch": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "authorization_mismatch"
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "id": "lease",
+      "method": "POST",
+      "path": "/v3/messages/{message_id}/lease",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "consumer_id",
+          "idempotency_key"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "pattern": "^msg_[0-9a-f]{64}$"
+          },
+          "consumer_id": {
+            "type": "string",
+            "pattern": "^consumer_[a-z0-9_-]{1,63}$"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "lease_id",
+          "lease_epoch",
+          "leased_until"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_lease"
+          },
+          "lease_id": {
+            "type": "string"
+          },
+          "lease_epoch": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "leased_until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "already_leased",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "settle",
+      "method": "POST",
+      "path": "/v3/messages/{message_id}/settle",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "lease_id",
+          "lease_epoch",
+          "outcome",
+          "idempotency_key"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "pattern": "^msg_[0-9a-f]{64}$"
+          },
+          "lease_id": {
+            "type": "string",
+            "pattern": "^lease_[a-z0-9_-]{1,63}$"
+          },
+          "lease_epoch": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "ack",
+              "retry",
+              "quarantine"
+            ]
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "message_id",
+          "outcome",
+          "durable"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_settlement"
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "durable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "lease_fence",
+          "arrival_fence",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "heartbeat",
+      "method": "POST",
+      "path": "/v3/messages/{message_id}/heartbeat",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "lease_id",
+          "lease_epoch",
+          "extend_seconds",
+          "idempotency_key"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "pattern": "^msg_[0-9a-f]{64}$"
+          },
+          "lease_id": {
+            "type": "string",
+            "pattern": "^lease_[a-z0-9_-]{1,63}$"
+          },
+          "lease_epoch": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "extend_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "lease_id",
+          "lease_epoch",
+          "leased_until"
+        ],
+        "properties": {
+          "object": {
+            "const": "herald_heartbeat"
+          },
+          "lease_id": {
+            "type": "string"
+          },
+          "lease_epoch": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+          },
+          "leased_until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "lease_fence",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "preview",
+      "method": "POST",
+      "path": "/v3/canvas/triggers/preview",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "manifest",
+          "sample_body",
+          "sample_headers"
+        ],
+        "properties": {
+          "manifest": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:canvas_trigger_manifest@1"
+          },
+          "sample_body": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/base64url"
+          },
+          "sample_headers": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/headers"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "prospective_release_digest",
+          "claims",
+          "checks",
+          "persisted"
+        ],
+        "properties": {
+          "object": {
+            "const": "canvas_trigger_preview"
+          },
+          "prospective_release_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "claims": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/claim"
+            }
+          },
+          "checks": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim_id",
+                "operator"
+              ],
+              "properties": {
+                "claim_id": {
+                  "type": "string"
+                },
+                "operator": {
+                  "enum": [
+                    "equals",
+                    "in",
+                    "present"
+                  ]
+                },
+                "value": {},
+                "values": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "persisted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "invalid_manifest"
+        ]
+      },
+      "headers": {}
+    },
+    {
+      "id": "test",
+      "method": "POST",
+      "path": "/v3/canvas/triggers/test",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "release_id",
+          "manual_nonce",
+          "body",
+          "headers",
+          "idempotency_key"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^src_[a-z0-9_-]{1,63}$"
+          },
+          "release_id": {
+            "type": "string",
+            "pattern": "^rel_[a-z0-9_-]{1,63}$"
+          },
+          "manual_nonce": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{16,64}$"
+          },
+          "body": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/base64url"
+          },
+          "headers": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/headers"
+          },
+          "idempotency_key": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/idempotency_key"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "mode",
+          "provider_acceptance",
+          "message_id",
+          "evidence_id"
+        ],
+        "properties": {
+          "object": {
+            "const": "canvas_trigger_test"
+          },
+          "mode": {
+            "const": "manual_test"
+          },
+          "provider_acceptance": {
+            "type": "boolean"
+          },
+          "message_id": {
+            "type": "string",
+            "pattern": "^msg_[0-9a-f]{64}$"
+          },
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^evi_[a-z0-9_-]{1,63}$"
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "manual_mode_forbidden",
+          "idempotency_conflict"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "required"
+      }
+    },
+    {
+      "id": "check",
+      "method": "POST",
+      "path": "/v3/canvas/triggers/check",
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "manifest",
+          "output_contract",
+          "semantic_definition"
+        ],
+        "properties": {
+          "manifest": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:canvas_trigger_manifest@1"
+          },
+          "output_contract": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/output_contract"
+          },
+          "semantic_definition": {
+            "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/semantic_definition"
+          }
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "object",
+          "valid",
+          "diagnostics",
+          "prospective_digests"
+        ],
+        "properties": {
+          "object": {
+            "const": "canvas_trigger_check"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "diagnostics": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          "prospective_digests": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:api-shapes@1#/$defs/digest"
+            }
+          }
+        }
+      },
+      "status": {
+        "success": 200,
+        "errors": [
+          "invalid_manifest"
+        ]
+      },
+      "headers": {}
+    }
+  ],
+  "errors": {
+    "etag_mismatch": 412,
+    "idempotency_conflict": 409,
+    "secret_consumed": 409,
+    "invalid_key_ring": 422,
+    "authorization_mismatch": 403,
+    "arrival_fence": 409,
+    "lease_fence": 409,
+    "manual_mode_forbidden": 422,
+    "invalid_manifest": 422
+  },
+  "precedence": [
+    "stale If-Match before mutation",
+    "same Idempotency-Key plus same canonical request returns original response",
+    "same Idempotency-Key plus different request returns idempotency_conflict",
+    "one-time secret recovery is consumed before any retry"
+  ]
+}

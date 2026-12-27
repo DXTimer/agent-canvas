@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:policy-manifest-vectors",
+  "object": "policy_manifest_vectors",
+  "version": 1,
+  "configurations": {
+    "issue": {
+      "all": [
+        {
+          "pointer": "/repository/id",
+          "operator": "equals",
+          "value": 7001
+        },
+        {
+          "pointer": "/repository/archived",
+          "operator": "equals",
+          "value": false
+        },
+        {
+          "pointer": "/action",
+          "operator": "equals",
+          "value": "opened"
+        },
+        {
+          "pointer": "/issue/archived",
+          "operator": "equals",
+          "value": false
+        },
+        {
+          "pointer": "/issue/state",
+          "operator": "equals",
+          "value": "open"
+        },
+        {
+          "pointer": "/pull_request",
+          "operator": "absent"
+        },
+        {
+          "pointer": "/issue/pull_request",
+          "operator": "absent"
+        },
+        {
+          "pointer": "/issue/id",
+          "operator": "positive_integer"
+        }
+      ]
+    },
+    "pull_request": {
+      "all": [
+        {
+          "pointer": "/repository/id",
+          "operator": "equals",
+          "value": 7001
+        },
+        {
+          "pointer": "/action",
+          "operator": "equals",
+          "value": "opened"
+        },
+        {
+          "pointer": "/pull_request/state",
+          "operator": "equals",
+          "value": "open"
+        },
+        {
+          "pointer": "/pull_request/id",
+          "operator": "positive_integer"
+        }
+      ]
+    }
+  },
+  "positive": [
+    "github.issue.opened@1",
+    "github.pull_request.opened@1"
+  ],
+  "negative": [
+    {
+      "id": "issue-wrong-repository",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 9001,
+          "archived": false,
+          "state": "open"
+        },
+        "repository": {
+          "id": 9999
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-unrelated-action",
+      "definition": "issue",
+      "body": {
+        "action": "closed",
+        "issue": {
+          "id": 9001,
+          "archived": false,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-repository-archived",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 9001,
+          "archived": false,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001,
+          "archived": true
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-missing-archived",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 9001,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-pr-shaped",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 9001,
+          "archived": false,
+          "state": "open"
+        },
+        "pull_request": {
+          "id": 9101
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-invalid-type",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": "9001",
+          "archived": false,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-nested-pr-shaped",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 9001,
+          "archived": false,
+          "state": "open",
+          "pull_request": {
+            "id": 9101
+          }
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "issue-zero-id",
+      "definition": "issue",
+      "body": {
+        "action": "opened",
+        "issue": {
+          "id": 0,
+          "archived": false,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pr-wrong-repository",
+      "definition": "pull_request",
+      "body": {
+        "action": "opened",
+        "pull_request": {
+          "id": 9101,
+          "state": "open"
+        },
+        "repository": {
+          "id": 9999
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pr-unrelated-action",
+      "definition": "pull_request",
+      "body": {
+        "action": "synchronize",
+        "pull_request": {
+          "id": 9101,
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pr-missing-field",
+      "definition": "pull_request",
+      "body": {
+        "action": "opened",
+        "pull_request": {
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pr-invalid-type",
+      "definition": "pull_request",
+      "body": {
+        "action": "opened",
+        "pull_request": {
+          "id": "9101",
+          "state": "open"
+        },
+        "repository": {
+          "id": 7001
+        },
+        "sender": {
+          "id": 101
+        }
+      },
+      "expected": "reject"
+    }
+  ]
+}

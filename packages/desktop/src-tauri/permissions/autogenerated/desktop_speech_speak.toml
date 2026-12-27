@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-speech-speak"
+description = "Enables the desktop_speech_speak command without any pre-configured scope."
+commands.allow = ["desktop_speech_speak"]
+
+[[permission]]
+identifier = "deny-desktop-speech-speak"
+description = "Denies the desktop_speech_speak command without any pre-configured scope."
+commands.deny = ["desktop_speech_speak"]

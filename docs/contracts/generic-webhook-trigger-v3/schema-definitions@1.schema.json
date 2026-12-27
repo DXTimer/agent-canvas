@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:definitions",
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "value", "integrity", "authority"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "type": { "enum": ["string", "boolean", "uint64", "int64", "decimal", "timestamp", "bytes_base64url"] },
+        "value": {},
+        "integrity": { "enum": ["authenticated_body", "verifier_derived", "transport_observed", "untrusted_header", "unsigned"] },
+        "authority": { "enum": ["authenticated", "observed", "untrusted"] }
+      }
+    },
+    "output_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "type": { "enum": ["string", "boolean", "uint64", "int64", "decimal", "timestamp", "bytes_base64url"] }
+      }
+    },
+    "input_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_id", "claim_id", "type"],
+      "properties": {
+        "input_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "claim_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "type": { "enum": ["string", "boolean", "uint64", "int64", "decimal", "timestamp", "bytes_base64url"] }
+      }
+    },
+    "q": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_instance_id",
+        "customer_id",
+        "endpoint_id",
+        "incarnation"
+      ],
+      "properties": {
+        "service_instance_id": { "type": "string" },
+        "customer_id": { "type": "string" },
+        "endpoint_id": { "type": "string" },
+        "incarnation": { "type": "string" }
+      }
+    },
+    "consumer_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_revision",
+        "release_id",
+        "release_digest",
+        "workflow_id",
+        "workflow_version",
+        "workflow_digest",
+        "trigger_id",
+        "binding_id",
+        "binding_revision",
+        "output_contract_digest",
+        "semantic_definition_digest",
+        "authorization_scope_id",
+        "admission_fence"
+      ],
+      "properties": {
+        "source_id": { "type": "string" },
+        "source_revision": { "type": "integer", "minimum": 1 },
+        "release_id": { "type": "string" },
+        "release_digest": { "$ref": "#/$defs/digest" },
+        "workflow_id": { "type": "string" },
+        "workflow_version": { "type": "integer", "minimum": 1 },
+        "workflow_digest": { "$ref": "#/$defs/digest" },
+        "trigger_id": { "type": "string" },
+        "binding_id": { "type": "string" },
+        "binding_revision": { "type": "integer", "minimum": 1 },
+        "output_contract_digest": { "$ref": "#/$defs/digest" },
+        "semantic_definition_digest": { "$ref": "#/$defs/digest" },
+        "authorization_scope_id": {
+          "type": "string",
+          "pattern": "^scope_[a-z0-9_-]{1,63}$"
+        },
+        "admission_fence": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

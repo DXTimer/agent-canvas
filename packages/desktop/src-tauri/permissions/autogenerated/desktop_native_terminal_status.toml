@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-native-terminal-status"
+description = "Enables the desktop_native_terminal_status command without any pre-configured scope."
+commands.allow = ["desktop_native_terminal_status"]
+
+[[permission]]
+identifier = "deny-desktop-native-terminal-status"
+description = "Denies the desktop_native_terminal_status command without any pre-configured scope."
+commands.deny = ["desktop_native_terminal_status"]

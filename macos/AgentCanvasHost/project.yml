@@ -1,0 +1,60 @@
+name: AgentCanvasHost
+options:
+  bundleIdPrefix: com.simplyq
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: false
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle.git
+    from: "2.9.2"
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5"
+    DEVELOPMENT_TEAM: 2XZC55U9S8
+    SPARKLE_PUBLIC_ED_KEY: ""
+    SU_FEED_URL: ""
+  configs:
+    Debug:
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: "-"
+    Release:
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: "Developer ID Application"
+
+targets:
+  AgentCanvasHost:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/AgentCanvasHost
+    settings:
+      base:
+        PRODUCT_NAME: Agent Canvas Host
+        PRODUCT_MODULE_NAME: AgentCanvasHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.simplyq.agentcanvas.host
+        INFOPLIST_FILE: SupportingFiles/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SupportingFiles/AgentCanvasHost.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+    dependencies:
+      - package: Sparkle
+
+  AgentCanvasHostTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/AgentCanvasHostTests
+    dependencies:
+      - target: AgentCanvasHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.simplyq.agentcanvas.host.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Agent Canvas Host.app/Contents/MacOS/Agent Canvas Host"
+        BUNDLE_LOADER: "$(TEST_HOST)"

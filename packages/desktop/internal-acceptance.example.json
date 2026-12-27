@@ -1,0 +1,81 @@
+{
+  "version": "1.0.6",
+  "sha256": "REPLACE_WITH_VERIFIED_DMG_SHA256",
+  "canvasLicense": {
+    "status": "deferred",
+    "evidence": "Deferred by the user for internal team testing; required before external distribution."
+  },
+  "browser": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "tauri": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "claudeCode": {
+    "status": "pending",
+    "evidence": "Identify the actual Claude Code version, transport, and launch/continuation results."
+  },
+  "codex": {
+    "status": "pending",
+    "evidence": "Identify the actual Codex version, transport, and launch/continuation results."
+  },
+  "remoteHost": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "browserApproval": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "freshInstall": {
+    "status": "deferred",
+    "evidence": "Deferred by the user to clean-machine testing with another developer; see TEAM-TESTING.md."
+  },
+  "migration": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "loginStartup": {
+    "status": "deferred",
+    "evidence": "Deferred by the user to clean-machine testing with another developer; see TEAM-TESTING.md."
+  },
+  "daemonRecovery": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "sparkleUpgrade": {
+    "status": "pending",
+    "evidence": "Identify both signed versions and the real installer result."
+  },
+  "activeWorkDeferral": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "signatureRejection": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "downloadRejection": {
+    "status": "pending",
+    "evidence": "Record a failed Sparkle download that leaves the existing app and data usable."
+  },
+  "activationRollback": {
+    "status": "pending",
+    "evidence": "Record failed activation and restoration of the compatible runtime/data pair before new work is admitted."
+  },
+  "dataRetention": {
+    "status": "pending",
+    "evidence": "Record actual evidence or the specific remaining check. Do not infer a pass from mocks or an earlier artifact."
+  },
+  "channel": "internal",
+  "buildChecks": {
+    "status": "pending",
+    "evidence": "Run the verifier for this build and record its real results."
+  },
+  "nativeSmoke": {
+    "status": "pending",
+    "evidence": "Exercise the signed packaged app; record navigation, native dialogs, startup and browser handoff results."
+  }
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "tampered-body",
+    "kind": "assertion_body_digest",
+    "body_base64url": "eyJhY3Rpb24iOiJvcGVuZWQifQ",
+    "tamper": "flip-final-byte",
+    "expected": "invalid_body_digest"
+  },
+  {
+    "id": "tampered-signature",
+    "kind": "ed25519",
+    "signature": "K6s5GjmoiyN6ie56S-BTV-DH8k7snp-XD5iPuceMUIB4zfYYV8FNzDr6-ePvSe7GNpHpLvcLKs4NmEKTnlAWAg",
+    "tamper": "flip-final-character",
+    "expected": "invalid_signature"
+  },
+  {
+    "id": "duplicate-json-key",
+    "kind": "strict_json",
+    "raw": "{\"object\":1,\"object\":2}",
+    "expected": "duplicate_json_key"
+  },
+  {
+    "id": "escaped-duplicate-json-key",
+    "kind": "strict_json",
+    "raw": "{\"ob\\u006aect\":1,\"object\":2}",
+    "expected": "duplicate_json_key"
+  },
+  {
+    "id": "duplicate-header",
+    "kind": "headers",
+    "headers": [
+      [
+        "X-Hub-Signature-256",
+        "sha256=a"
+      ],
+      [
+        "x-hub-signature-256",
+        "sha256=b"
+      ]
+    ],
+    "expected": "duplicate_header"
+  },
+  {
+    "id": "utf16-key-order",
+    "kind": "jcs",
+    "value": {
+      "": 1,
+      "𐀀": 2
+    },
+    "expected_canonical": "{\"𐀀\":2,\"\":1}"
+  },
+  {
+    "id": "utf16-u10000-u10001",
+    "kind": "jcs",
+    "value": {
+      "𐀁": 2,
+      "𐀀": 1
+    },
+    "expected_canonical": "{\"𐀀\":1,\"𐀁\":2}"
+  },
+  {
+    "id": "unpaired-surrogate-key",
+    "kind": "strict_json",
+    "raw": "{\"\\uD800\":1}",
+    "expected": "invalid_unicode"
+  },
+  {
+    "id": "nested-duplicate-key",
+    "kind": "strict_json",
+    "raw": "{\"outer\":{\"x\":1,\"x\":2}}",
+    "expected": "duplicate_json_key"
+  },
+  {
+    "id": "nested-repeated-key-names-allowed",
+    "kind": "strict_json_accept",
+    "raw": "{\"outer\":{\"x\":1},\"x\":2}",
+    "expected": "accept"
+  },
+  {
+    "id": "invalid-unicode",
+    "kind": "strict_json",
+    "raw": "{\"x\":\"\\uD800\"}",
+    "expected": "invalid_unicode"
+  },
+  {
+    "id": "unsafe-integer-low",
+    "kind": "number",
+    "raw": "9007199254740992",
+    "expected": "unsafe_json_integer"
+  },
+  {
+    "id": "unsafe-integer-high",
+    "kind": "number",
+    "raw": "9007199254740993",
+    "expected": "unsafe_json_integer"
+  },
+  {
+    "id": "decimal-token-rejected",
+    "kind": "numeric_token",
+    "raw": "1.0",
+    "expected": "reject_decimal_token"
+  },
+  {
+    "id": "noncanonical-base64url-padding",
+    "kind": "base64url",
+    "value": "AQ==",
+    "expected": "noncanonical_base64url"
+  },
+  {
+    "id": "noncanonical-base64url-alphabet",
+    "kind": "base64url",
+    "value": "+w",
+    "expected": "noncanonical_base64url"
+  },
+  {
+    "id": "timestamp-lower-bound",
+    "kind": "timestamp",
+    "now": 1735689900,
+    "issued_at": 1735689600,
+    "max_age_seconds": 300,
+    "expected": "accept"
+  },
+  {
+    "id": "timestamp-upper-bound",
+    "kind": "timestamp",
+    "now": 1735689901,
+    "issued_at": 1735689600,
+    "max_age_seconds": 300,
+    "expected": "expired_assertion"
+  },
+  {
+    "id": "timestamp-future",
+    "kind": "timestamp",
+    "now": 1735689600,
+    "issued_at": 1735689631,
+    "future_skew_seconds": 30,
+    "expected": "future_timestamp"
+  },
+  {
+    "id": "unsafely-sourced-authority",
+    "kind": "integrity",
+    "integrity": "unsigned",
+    "authority": "authenticated",
+    "expected": "authority_escalation"
+  },
+  {
+    "id": "manual-production",
+    "kind": "policy",
+    "mode": "production",
+    "scheme": "manual_authenticated_v1",
+    "expected": "manual_mode_forbidden"
+  },
+  {
+    "id": "manual-capture",
+    "kind": "policy",
+    "mode": "capture",
+    "scheme": "manual_authenticated_v1",
+    "expected": "manual_mode_forbidden"
+  },
+  {
+    "id": "standard-v1a",
+    "kind": "standard_webhooks_signature",
+    "value": "v1a,AAAA",
+    "expected": "unsupported_signature_version"
+  },
+  {
+    "id": "staged-assertion-key",
+    "kind": "key_state",
+    "state": "staged",
+    "expected": "assertion_key_not_active"
+  },
+  {
+    "id": "retiring-key-boundary",
+    "kind": "key_state",
+    "state": "retiring",
+    "issued_at": 100,
+    "retire_at": 100,
+    "expected": "assertion_key_retired"
+  },
+  {
+    "id": "v8-valid-restart",
+    "kind": "namespace",
+    "marker": {
+      "protocol": 3,
+      "storage_schema": 8,
+      "state": "active"
+    },
+    "keys": [
+      "v3:service",
+      "v3:inventory"
+    ],
+    "expected": "accept_restart"
+  },
+  {
+    "id": "v8-fresh-legacy-reject",
+    "kind": "namespace",
+    "marker": null,
+    "keys": [
+      "v2:service"
+    ],
+    "expected": "reject_nonempty_unmarked"
+  },
+  {
+    "id": "v8-wrong-marker-reject",
+    "kind": "namespace",
+    "marker": {
+      "protocol": 2,
+      "storage_schema": 7,
+      "state": "active"
+    },
+    "keys": [
+      "v3:service"
+    ],
+    "expected": "reject_wrong_marker"
+  },
+  {
+    "id": "unicode-whitespace-rejected",
+    "kind": "strict_json",
+    "raw": "{ \"x\":1}",
+    "expected": "invalid_json_whitespace"
+  },
+  {
+    "id": "pointer-array-wildcard",
+    "kind": "pointer",
+    "value": "/*",
+    "expected": "invalid_pointer"
+  },
+  {
+    "id": "pointer-array-append",
+    "kind": "pointer",
+    "value": "/-",
+    "expected": "invalid_pointer"
+  }
+]

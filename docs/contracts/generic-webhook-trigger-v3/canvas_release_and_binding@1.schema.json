@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:canvas_release_and_binding@1",
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "format_version",
+        "release_id",
+        "trigger_id",
+        "manifest_digest",
+        "output_contract_digest",
+        "semantic_definition_digest",
+        "source_id",
+        "source_revision",
+        "workflow_id",
+        "workflow_version",
+        "workflow_digest",
+        "binding_id",
+        "binding_revision",
+        "authorization_scope_id",
+        "author",
+        "created_at",
+        "release_digest"
+      ],
+      "properties": {
+        "object": { "const": "canvas_trigger_release" },
+        "format_version": { "const": 1 },
+        "release_id": { "type": "string" },
+        "trigger_id": { "type": "string" },
+        "manifest_digest": { "$ref": "#/$defs/digest" },
+        "output_contract_digest": { "$ref": "#/$defs/digest" },
+        "semantic_definition_digest": { "$ref": "#/$defs/digest" },
+        "source_id": { "type": "string" },
+        "source_revision": { "type": "integer", "minimum": 1 },
+        "workflow_id": { "type": "string" },
+        "workflow_version": { "type": "integer", "minimum": 1 },
+        "workflow_digest": { "$ref": "#/$defs/digest" },
+        "binding_id": { "type": "string" },
+        "binding_revision": { "type": "integer", "minimum": 1 },
+        "author": { "type": "string" },
+        "created_at": { "type": "string" },
+        "authorization_scope_id": {
+          "type": "string",
+          "pattern": "^scope_[a-z0-9_-]{1,63}$"
+        },
+        "release_digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "format_version",
+        "binding_id",
+        "workflow_id",
+        "workflow_version",
+        "workflow_digest",
+        "trigger_id",
+        "release_id",
+        "release_digest",
+        "source_id",
+        "source_revision",
+        "binding_revision",
+        "authorization_scope_id",
+        "state",
+        "created_at",
+        "input_map"
+      ],
+      "properties": {
+        "object": { "const": "canvas_workflow_binding" },
+        "format_version": { "const": 1 },
+        "binding_id": { "type": "string" },
+        "workflow_id": { "type": "string" },
+        "workflow_version": { "type": "integer", "minimum": 1 },
+        "workflow_digest": { "$ref": "#/$defs/digest" },
+        "trigger_id": { "type": "string" },
+        "release_id": { "type": "string" },
+        "release_digest": { "$ref": "#/$defs/digest" },
+        "source_id": { "type": "string" },
+        "source_revision": { "type": "integer", "minimum": 1 },
+        "binding_revision": { "type": "integer", "minimum": 1 },
+        "authorization_scope_id": {
+          "type": "string",
+          "pattern": "^scope_[a-z0-9_-]{1,63}$"
+        },
+        "state": { "enum": ["draft", "active", "retired"] },
+        "created_at": { "type": "string" },
+        "input_map": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/input_mapping" }
+        }
+      }
+    }
+  },
+  "oneOf": [{ "$ref": "#/$defs/release" }, { "$ref": "#/$defs/binding" }]
+}

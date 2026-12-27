@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["packages/**/*.ts", "packages/**/*.tsx"],
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "packages/desktop/runtime",
+    "packages/desktop/release",
+    "packages/desktop/bootstrap-dist",
+    "packages/desktop/src-tauri/target",
+    "packages/skills-manager-adapter",
+    "packages/skills-manager-host/target"
+  ],
+  "compilerOptions": {
+    "noEmit": true
+  }
+}

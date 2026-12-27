@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:fixtures:herald-live-poll-omitted-projection@1",
+  "object": "herald_live_poll_capture",
+  "version": 1,
+  "provider": "herald-fenced-core/herald-server",
+  "captured_at": "2026-09-16",
+  "route_id": "poll",
+  "response": {
+    "object": "herald_poll",
+    "data": [
+      {
+        "object": "herald_message",
+        "version": 3,
+        "message_id": "msg_c2e3ce4423e53db013b994f2112b62f021d2fdb3a522fa2eab671fa3b9893082",
+        "transport_id": "trn_b9ff34113a4555405660e45ce0641682ae6cf1f6a334e10e741d6d09bd53b1ef",
+        "release_digest": "sha256:8b97c1b28debe8764df9df9facf0545545cb71a772446aac19773a4e4d545ae3",
+        "body": "eyJhY3Rpb24iOiJvcGVuZWQiLCJpc3N1ZSI6eyJpZCI6OTAwMSwibnVtYmVyIjo0MiwidGl0bGUiOiJXZWJob29rIGNvbnRyYWN0IHRlc3QiLCJhcmNoaXZlZCI6ZmFsc2UsInN0YXRlIjoib3BlbiJ9LCJyZXBvc2l0b3J5Ijp7ImlkIjo3MDAxLCJmdWxsX25hbWUiOiJhY21lL3dpZGdldHMiLCJhcmNoaXZlZCI6ZmFsc2V9LCJzZW5kZXIiOnsiaWQiOjEwMX19",
+        "body_sha256": "sha256:59545378425765612fddb4e8909e145d7c13240e7a4479c297e5432def5ac501",
+        "body_length": 204,
+        "headers": {
+          "content-type": ["application/json"],
+          "x-github-delivery": ["fixture-issue-01"],
+          "x-github-event": ["issues"],
+          "x-hub-signature-256": [
+            "sha256=22cbaa8698233b852dbf32fa934e118600699ae867e0e5cfed1e739b3e47a516"
+          ]
+        },
+        "headers_sha256": "sha256:1ff9a689b02d5bb04b49c9de564e648fc564c48f708a7b108a4d4a7e1e1d70c4",
+        "claims": [
+          {
+            "id": "c_action",
+            "type": "string",
+            "value": "opened",
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_repo_id",
+            "type": "uint64",
+            "value": 7001,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_repo_archived",
+            "type": "boolean",
+            "value": false,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_issue_id",
+            "type": "uint64",
+            "value": 9001,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_sender_id",
+            "type": "uint64",
+            "value": 101,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_issue_archived",
+            "type": "boolean",
+            "value": false,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_issue_state",
+            "type": "string",
+            "value": "open",
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          }
+        ],
+        "claims_digest": "sha256:f2d7b24236754c48b101dc59b5490c93954d6dd86c062d75b5486aa5b1ce13c2",
+        "consumer_context": {
+          "source_id": "src_github",
+          "source_revision": 3,
+          "release_id": "rel_issue",
+          "release_digest": "sha256:8b97c1b28debe8764df9df9facf0545545cb71a772446aac19773a4e4d545ae3",
+          "workflow_id": "wf_support",
+          "workflow_version": 4,
+          "workflow_digest": "fnv1a64:75ee6e03a4952203",
+          "trigger_id": "trg_issue",
+          "binding_id": "bnd_issue",
+          "binding_revision": 2,
+          "output_contract_digest": "sha256:7e979f964682b585cedf3df1b8b21b2d4ed1b5799bd74047e645903348725bba",
+          "semantic_definition_digest": "sha256:d7ec37c281857c58a754e6282bb815bd72ac6a21eaf73d8b572fee81818b05a3",
+          "authorization_scope_id": "scope_github_issue",
+          "admission_fence": 4
+        },
+        "assertion": {
+          "object": "herald_ingress_assertion",
+          "version": 2,
+          "alg": "Ed25519",
+          "kid": "hak_fixture",
+          "payload": {
+            "object": "herald_ingress_assertion_payload",
+            "version": 2,
+            "alg": "Ed25519",
+            "kid": "hak_fixture",
+            "key_version": "7",
+            "ring_revision": "12",
+            "mode": "production",
+            "audience": "end_fixture",
+            "q": {
+              "service_instance_id": "svc_fixture",
+              "customer_id": "cus_fixture",
+              "endpoint_id": "end_fixture",
+              "incarnation": "inc_fixture"
+            },
+            "policy": {
+              "digest": "sha256:33ee130a5d8b34756e2da93789d7226fe86325d95a0474e098c314d69d12925b",
+              "revision": 1
+            },
+            "registry_revision": "9",
+            "security_revision": "4",
+            "auth": {
+              "scheme": "github_hmac_sha256_v1",
+              "verifier_version": "1",
+              "key_id": "prov_fixture",
+              "key_version": "1"
+            },
+            "transport": {
+              "transport_id": "trn_b9ff34113a4555405660e45ce0641682ae6cf1f6a334e10e741d6d09bd53b1ef",
+              "message_id": "msg_c2e3ce4423e53db013b994f2112b62f021d2fdb3a522fa2eab671fa3b9893082",
+              "body_sha256": "sha256:59545378425765612fddb4e8909e145d7c13240e7a4479c297e5432def5ac501",
+              "body_length": 204,
+              "headers_sha256": "sha256:1ff9a689b02d5bb04b49c9de564e648fc564c48f708a7b108a4d4a7e1e1d70c4",
+              "replay_generation": 0
+            },
+            "consumer_context": {
+              "source_id": "src_github",
+              "source_revision": 3,
+              "release_id": "rel_issue",
+              "release_digest": "sha256:8b97c1b28debe8764df9df9facf0545545cb71a772446aac19773a4e4d545ae3",
+              "workflow_id": "wf_support",
+              "workflow_version": 4,
+              "workflow_digest": "fnv1a64:75ee6e03a4952203",
+              "trigger_id": "trg_issue",
+              "binding_id": "bnd_issue",
+              "binding_revision": 2,
+              "output_contract_digest": "sha256:7e979f964682b585cedf3df1b8b21b2d4ed1b5799bd74047e645903348725bba",
+              "semantic_definition_digest": "sha256:d7ec37c281857c58a754e6282bb815bd72ac6a21eaf73d8b572fee81818b05a3",
+              "authorization_scope_id": "scope_github_issue",
+              "admission_fence": 4
+            },
+            "claims": [
+              {
+                "id": "c_action",
+                "type": "string",
+                "value": "opened",
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_repo_id",
+                "type": "uint64",
+                "value": 7001,
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_repo_archived",
+                "type": "boolean",
+                "value": false,
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_issue_id",
+                "type": "uint64",
+                "value": 9001,
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_sender_id",
+                "type": "uint64",
+                "value": 101,
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_issue_archived",
+                "type": "boolean",
+                "value": false,
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              },
+              {
+                "id": "c_issue_state",
+                "type": "string",
+                "value": "open",
+                "integrity": "authenticated_body",
+                "authority": "authenticated"
+              }
+            ],
+            "claims_digest": "sha256:f2d7b24236754c48b101dc59b5490c93954d6dd86c062d75b5486aa5b1ce13c2",
+            "times": {
+              "received_at": "1735689600",
+              "verified_at": "1735689600",
+              "issued_at": "1735689600",
+              "provider_timestamp": null,
+              "expires_at": "1767225600",
+              "retention_expires_at": "1767225600"
+            }
+          },
+          "signature": "sB3f7gzAR_gzNFZgdH52bY3fsfHOQseN9U3LRSaz9-71WV5YoLYTNo5-3urNM7NK8E8Q_lyrHVAPeRcZ5ChzDw"
+        },
+        "retention_expires_at": 1767225600
+      }
+    ],
+    "has_more": false,
+    "queue_depth": 1,
+    "lease_epoch": "12"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:registration-vectors",
+  "object": "registration_vectors",
+  "version": 1,
+  "valid": [
+    {
+      "operation": "create",
+      "response": {
+        "id": 123456,
+        "config": {
+          "url": "https://hooks.example.test/herald/v3",
+          "secret": "whsec_fixture",
+          "content_type": "json"
+        },
+        "events": ["issues", "pull_request"],
+        "active": true
+      }
+    },
+    {
+      "operation": "list",
+      "response": [
+        {
+          "id": 123456,
+          "config": {
+            "url": "https://hooks.example.test/herald/v3",
+            "content_type": "json"
+          },
+          "events": ["issues", "pull_request"],
+          "active": true
+        }
+      ]
+    },
+    {
+      "operation": "update",
+      "response": {
+        "id": 123456,
+        "config": {
+          "url": "https://hooks.example.test/herald/v3",
+          "content_type": "json"
+        },
+        "events": ["issues", "pull_request"],
+        "active": true
+      }
+    },
+    {
+      "operation": "verify",
+      "response": {
+        "id": 123456,
+        "config": {
+          "url": "https://hooks.example.test/herald/v3",
+          "content_type": "json"
+        },
+        "events": ["issues", "pull_request"],
+        "active": true
+      }
+    },
+    {
+      "operation": "disable",
+      "response": {
+        "id": 123456,
+        "config": {
+          "url": "https://hooks.example.test/herald/v3",
+          "content_type": "json"
+        },
+        "events": ["issues", "pull_request"],
+        "active": false
+      }
+    },
+    {
+      "operation": "delete",
+      "response": {}
+    }
+  ],
+  "negative": [
+    { "operation": "verify", "mutation": "wrong_url" },
+    { "operation": "verify", "mutation": "wrong_events" },
+    { "operation": "verify", "mutation": "wrong_content_type" },
+    { "operation": "verify", "mutation": "wrong_active" },
+    { "operation": "verify", "mutation": "wrong_active_type" },
+    { "operation": "verify", "mutation": "wrong_nested_events_type" },
+    { "operation": "create", "mutation": "missing_hook_id" }
+  ]
+}

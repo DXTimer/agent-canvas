@@ -1,0 +1,27 @@
+{
+  "domain": "herald.ingress-assertion.v2\u0000",
+  "domain_hex": "686572616c642e696e67726573732d617373657274696f6e2e763200",
+  "seed_base64url": "nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A",
+  "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "payload": {
+    "audience": "end_01",
+    "body_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "issued_at": 1735689600,
+    "message_id": "msg_01",
+    "object": "herald_ingress_assertion_payload",
+    "q": {
+      "customer_id": "cus_01",
+      "endpoint_id": "end_01",
+      "incarnation": "inc_01",
+      "service_instance_id": "svc_01"
+    },
+    "version": 2
+  },
+  "jcs_utf8": "{\"audience\":\"end_01\",\"body_sha256\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"issued_at\":1735689600,\"message_id\":\"msg_01\",\"object\":\"herald_ingress_assertion_payload\",\"q\":{\"customer_id\":\"cus_01\",\"endpoint_id\":\"end_01\",\"incarnation\":\"inc_01\",\"service_instance_id\":\"svc_01\"},\"version\":2}",
+  "jcs_sha256": "sha256:8077ec3f4a47286019724d4745f7b9bf6082f261b801ecd6595ac1bd8db5ce2f",
+  "signed_bytes_sha256": "sha256:5523e8331008d97cf265c32a82e568abd51896670c16756eaab69c471a8dbf0e",
+  "signature_base64url": "UyKA0V-uSpWqOaVV1YaVoyPzJrRktrlPdozine3x6wdZpULqqfXHngS1rrAbcO1xxc25PPkoso_u6f8BAWQ9Dg",
+  "signature_hex": "532280d15fae4a95aa39a555d58695a323f326b464b6b94f768ce29dedf1eb0759a542eaa9f5c79e04b5aeb01b70ed71c5cdb93cf928b28feee9ff0101643d0e",
+  "unicode_jcs_utf8": "{\"emoji\":\"💩\",\"text\":\"é\",\"z\":1}",
+  "unicode_jcs_sha256": "sha256:5fc187dffc28399c067d8f46f219f5d52cd9832acc6119fd69125ebf9a1da91c"
+}

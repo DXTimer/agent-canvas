@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-native-terminal-prepare"
+description = "Enables the desktop_native_terminal_prepare command without any pre-configured scope."
+commands.allow = ["desktop_native_terminal_prepare"]
+
+[[permission]]
+identifier = "deny-desktop-native-terminal-prepare"
+description = "Denies the desktop_native_terminal_prepare command without any pre-configured scope."
+commands.deny = ["desktop_native_terminal_prepare"]

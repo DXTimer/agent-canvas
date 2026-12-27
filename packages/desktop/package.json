@@ -1,0 +1,16 @@
+{
+  "name": "@agent-canvas/desktop",
+  "version": "1.0.6",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "bun --no-env-file ../../scripts/desktop-dev.mjs",
+    "dev:runtime": "tauri dev",
+    "build": "tauri build --target aarch64-apple-darwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.0"
+  }
+}

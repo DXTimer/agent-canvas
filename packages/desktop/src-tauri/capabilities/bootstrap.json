@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "bootstrap",
+  "description": "Bundled startup screen may initialize the fixed local runtime.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "allow-desktop-status",
+    "allow-desktop-initialize",
+    "allow-desktop-open-control",
+    "allow-desktop-open-logs",
+    "allow-desktop-set-login",
+    "allow-desktop-check-updates"
+  ]
+}

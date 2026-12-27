@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:herald_ingress_assertion@2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["object", "version", "alg", "kid", "payload", "signature"],
+  "properties": {
+    "object": { "const": "herald_ingress_assertion" },
+    "version": { "const": 2 },
+    "alg": { "const": "Ed25519" },
+    "kid": { "type": "string", "pattern": "^hak_[a-z0-9][a-z0-9_-]{0,63}$" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "version",
+        "alg",
+        "kid",
+        "key_version",
+        "ring_revision",
+        "mode",
+        "audience",
+        "q",
+        "policy",
+        "registry_revision",
+        "security_revision",
+        "auth",
+        "transport",
+        "consumer_context",
+        "claims",
+        "claims_digest",
+        "times"
+      ],
+      "properties": {
+        "object": { "const": "herald_ingress_assertion_payload" },
+        "version": { "const": 2 },
+        "alg": { "const": "Ed25519" },
+        "kid": { "type": "string" },
+        "key_version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+        },
+        "ring_revision": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+        },
+        "mode": { "enum": ["production", "capture", "manual_test"] },
+        "audience": { "type": "string" },
+        "q": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/q"
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["digest", "revision"],
+          "properties": {
+            "digest": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+            },
+            "revision": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "registry_revision": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+        },
+        "security_revision": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+        },
+        "auth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scheme", "verifier_version", "key_id", "key_version"],
+          "properties": {
+            "scheme": { "type": "string" },
+            "verifier_version": { "type": "string" },
+            "key_id": { "type": "string" },
+            "key_version": { "type": "string" }
+          }
+        },
+        "transport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "transport_id",
+            "message_id",
+            "body_sha256",
+            "body_length",
+            "headers_sha256",
+            "replay_generation"
+          ],
+          "properties": {
+            "transport_id": { "type": "string" },
+            "message_id": { "type": "string" },
+            "body_sha256": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+            },
+            "body_length": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "headers_sha256": {
+              "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+            },
+            "replay_generation": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "consumer_context": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/consumer_context"
+        },
+        "claims": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/claim" }
+        },
+        "claims_digest": {
+          "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+        },
+        "times": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "received_at",
+            "verified_at",
+            "issued_at",
+            "provider_timestamp",
+            "expires_at",
+            "retention_expires_at"
+          ],
+          "properties": {
+            "received_at": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+            },
+            "verified_at": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+            },
+            "issued_at": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+            },
+            "provider_timestamp": { "type": ["string", "null"] },
+            "expires_at": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+            },
+            "retention_expires_at": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

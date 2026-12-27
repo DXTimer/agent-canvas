@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:mutation-probes",
+  "object": "mutation_probes",
+  "version": 1,
+  "probes": [
+    "body",
+    "q.incarnation",
+    "assertion.transport.body_sha256",
+    "assertion.signature",
+    "assertion.claims",
+    "message.release_digest",
+    "lifecycle.admission_fence",
+    "assertion.kid",
+    "assertion.key_version",
+    "assertion.ring_revision",
+    "message.received_at",
+    "message.retention_expires_at",
+    "times.received_at<=verified_at",
+    "times.verified_at<=issued_at",
+    "times.issued_at<=expires_at",
+    "times.expires_at<=retention_expires_at",
+    "consumer_context.workflow_id",
+    "consumer_context.workflow_version",
+    "consumer_context.workflow_digest",
+    "consumer_context.trigger_id",
+    "consumer_context.binding_id",
+    "consumer_context.binding_revision",
+    "consumer_context.output_contract_digest",
+    "workflow_inputs.workflow_id",
+    "binding.input_map"
+  ]
+}

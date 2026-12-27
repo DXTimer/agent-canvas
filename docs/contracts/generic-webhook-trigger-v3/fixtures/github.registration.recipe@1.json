@@ -1,0 +1,343 @@
+{
+  "object": "canvas_provider_registration_recipe",
+  "format_version": 1,
+  "recipe_id": "github_hmac_sha256_v1",
+  "recipe_version": 1,
+  "provider": "github",
+  "secret_ref": "secret://fixture/github",
+  "events": [
+    "issues",
+    "pull_request"
+  ],
+  "operations": {
+    "inspect": {
+      "kind": "local_inspect",
+      "method": "LOCAL",
+      "path": "local://github/hooks",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "none",
+        "credential_ref": null
+      },
+      "headers": [],
+      "body": [],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/hooks",
+            "operator": "present"
+          }
+        ]
+      },
+      "content_type": "none",
+      "capture": []
+    },
+    "plan": {
+      "kind": "local_plan",
+      "method": "LOCAL",
+      "path": "local://github/hooks",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "none",
+        "credential_ref": null
+      },
+      "headers": [],
+      "body": [
+        {
+          "kind": "mapping",
+          "source": "recipe.events",
+          "target": "events"
+        }
+      ],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/operations",
+            "operator": "present"
+          }
+        ]
+      },
+      "content_type": "none",
+      "capture": []
+    },
+    "verify": {
+      "kind": "provider_request",
+      "method": "GET",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks/{hook_id}",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        }
+      ],
+      "body": [],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/config/url",
+            "operator": "equals",
+            "value": "{{endpoint.url}}"
+          },
+      {
+        "pointer": "/events",
+        "operator": "equals",
+        "value": "{{recipe.events}}"
+      },
+      {
+        "pointer": "/events",
+        "operator": "in",
+        "values": [["issues", "pull_request"]]
+      },
+          {
+            "pointer": "/config/content_type",
+            "operator": "equals",
+            "value": "json"
+          },
+          {
+            "pointer": "/active",
+            "operator": "equals",
+            "value": true
+          }
+        ]
+      },
+      "content_type": "none",
+      "capture": []
+    },
+    "disable": {
+      "kind": "provider_request",
+      "method": "PATCH",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks/{hook_id}",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        }
+      ],
+      "body": [
+        {
+          "kind": "literal",
+          "value": false,
+          "target": "active"
+        }
+      ],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/active",
+            "operator": "equals",
+            "value": false
+          }
+        ]
+      },
+      "content_type": "json",
+      "capture": []
+    },
+    "delete": {
+      "kind": "provider_request",
+      "method": "DELETE",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks/{hook_id}",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        }
+      ],
+      "body": [],
+      "response": {
+        "status_codes": [
+          204
+        ],
+        "predicates": []
+      },
+      "content_type": "none",
+      "capture": []
+    },
+    "create": {
+      "kind": "provider_request",
+      "method": "POST",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks",
+      "max_actions": 2,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        },
+        {
+          "name": "X-GitHub-Api-Version",
+          "value": "2022-11-28"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": [
+        {
+          "kind": "mapping",
+          "source": "endpoint.url",
+          "target": "config.url"
+        },
+        {
+          "kind": "mapping",
+          "source": "endpoint.secret",
+          "target": "config.secret"
+        },
+        {
+          "kind": "mapping",
+          "source": "recipe.events",
+          "target": "events"
+        },
+        {
+          "kind": "literal",
+          "value": "json",
+          "target": "config.content_type"
+        }
+      ],
+      "response": {
+        "status_codes": [
+          201
+        ],
+        "predicates": [
+          {
+            "pointer": "/id",
+            "operator": "present"
+          },
+          {
+            "pointer": "/config/content_type",
+            "operator": "equals",
+            "value": "json"
+          }
+        ]
+      },
+      "content_type": "json",
+      "capture": [
+        {
+          "source": "/id",
+          "target": "hook_id"
+        }
+      ]
+    },
+    "update": {
+      "kind": "provider_request",
+      "method": "PATCH",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks/{hook_id}",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "content_type": "json",
+      "body": [
+        {
+          "kind": "mapping",
+          "source": "endpoint.url",
+          "target": "config.url"
+        },
+        {
+          "kind": "mapping",
+          "source": "recipe.events",
+          "target": "events"
+        },
+        {
+          "kind": "literal",
+          "value": "json",
+          "target": "config.content_type"
+        }
+      ],
+      "capture": [],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/id",
+            "operator": "present"
+          }
+        ]
+      }
+    },
+    "list": {
+      "kind": "provider_request",
+      "method": "GET",
+      "path": "https://api.github.com/repos/{owner}/{repo}/hooks",
+      "max_actions": 1,
+      "auth": {
+        "scheme": "github_app",
+        "credential_ref": "credential://github/app"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/vnd.github+json"
+        }
+      ],
+      "content_type": "none",
+      "body": [],
+      "capture": [
+        {
+          "source": "/0/id",
+          "target": "hook_id"
+        }
+      ],
+      "response": {
+        "status_codes": [
+          200
+        ],
+        "predicates": [
+          {
+            "pointer": "/0/id",
+            "operator": "present"
+          }
+        ]
+      }
+    }
+  },
+  "limits": {
+    "max_request_bytes": 65536,
+    "max_response_bytes": 1048576,
+    "max_actions": 8,
+    "max_retries": 3
+  }
+}

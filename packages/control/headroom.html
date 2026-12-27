@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>terminal headroom harness (dev only)</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #ccc;
+        font:
+          12px ui-monospace,
+          Menlo,
+          monospace;
+      }
+      #host {
+        height: 660px;
+      }
+      #status {
+        padding: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="host" class="session-terminal-engine-surface-astryx"></div>
+    <div id="status">running…</div>
+    <script type="module">
+      import "/src/styles.css";
+      import { runHeadroom } from "/src/perf/terminal-headroom.ts";
+      runHeadroom()
+        .then((s) => {
+          document.getElementById("status").textContent = "done: " + JSON.stringify(s.results);
+        })
+        .catch((e) => {
+          document.getElementById("status").textContent = "error: " + e;
+          console.error(e);
+        });
+    </script>
+  </body>
+</html>

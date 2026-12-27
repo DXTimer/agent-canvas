@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:verifier-positive",
+  "non_production_test_vectors": true,
+  "github": {
+    "scheme": "github_hmac_sha256_v1",
+    "secret_utf8": "fixture-secret",
+    "body_base64url": "eyJhY3Rpb24iOiJvcGVuZWQifQ",
+    "headers": {
+      "X-Hub-Signature-256": [
+        "sha256=005c2d03e0693388c873c778df404793c653aa23fd8de40de853f87eb2447be5"
+      ]
+    },
+    "expected": "raw-body-hmac-sha256"
+  },
+  "stripe": {
+    "scheme": "stripe_signature_v1",
+    "secret_utf8": "fixture-stripe-secret",
+    "body_base64url": "eyJpZCI6ImV2dF9maXh0dXJlIiwib2JqZWN0IjoiZXZlbnQifQ",
+    "timestamp": "1735689600",
+    "headers": {
+      "Stripe-Signature": [
+        "t=1735689600,v1=1b434cf0138901ff220f586ddbdb28619497777368af7c13c5b996b53dfae470"
+      ]
+    },
+    "expected_body_sha256": "sha256:9bafc4a512b23c7e6099b2c7f55d98997b7b51562af307384319e5bd2b1a0f9f"
+  },
+  "standard_webhooks": {
+    "scheme": "standard_webhooks_hmac_sha256_v1",
+    "secret_ascii": "whsec_Zml4dHVyZS1zdGFuZGFyZC1zZWNyZXQ=",
+    "body_base64url": "eyJoZWxsbyI6IndvcmxkIn0",
+    "webhook_id": "msg_fixture",
+    "timestamp": "1735689600",
+    "headers": {
+      "webhook-id": ["msg_fixture"],
+      "webhook-timestamp": ["1735689600"],
+      "webhook-signature": ["v1,soT4vn9368QmKjajaP1rX6/MaS94I7wOlw03vUsGNpA="]
+    },
+    "expected_body_sha256": "sha256:93a23971a914e5eacbf0a8d25154cda309c3c1c72fbb9914d47c60f3cb681588"
+  },
+  "manual_test": {
+    "scheme": "manual_authenticated_v1",
+    "secret_utf8": "fixture-manual-secret",
+    "body_base64url": "eyJtb2RlIjoibWFudWFsIn0",
+    "timestamp": "1735689600",
+    "nonce": "nonce_fixture_01",
+    "headers": {
+      "X-Herald-Test-Mode": ["1"],
+      "X-Herald-Test-Timestamp": ["1735689600"],
+      "X-Herald-Test-Nonce": ["nonce_fixture_01"],
+      "X-Herald-Test-Signature": [
+        "hmac-sha256=a00fed6aefaf6005bd02b5a3bfc9f64d93c43494366bdcc8819a4420513567c6"
+      ]
+    },
+    "expected_body_sha256": "sha256:77746169523481895223c14fcb3d5b6eb3b382935e08d2449532764370729198"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Agent Canvas",
+  "version": "1.0.6",
+  "identifier": "com.simplyq.agentcanvas",
+  "build": {
+    "beforeDevCommand": "bun ../../scripts/desktop-bootstrap.mjs --dev",
+    "beforeBuildCommand": "bun ../../scripts/desktop-bootstrap.mjs",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../bootstrap-dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Agent Canvas",
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 16, "y": 24 },
+        "width": 1440,
+        "height": 960,
+        "minWidth": 900,
+        "minHeight": 640,
+        "visible": true
+      }
+    ],
+    "security": {
+      "capabilities": ["bootstrap"],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "icon": ["icons/icon.png", "icons/icon.icns"],
+    "resources": { "../runtime/": "runtime/" },
+    "macOS": {
+      "minimumSystemVersion": "26.0",
+      "hardenedRuntime": true,
+      "entitlements": "Entitlements.plist",
+      "infoPlist": "Info.plist"
+    }
+  }
+}

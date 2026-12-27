@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:herald_message@3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object",
+    "version",
+    "q",
+    "transport_id",
+    "message_id",
+    "fingerprint",
+    "received_at",
+    "received_at_ns",
+    "body",
+    "body_sha256",
+    "body_length",
+    "headers",
+    "headers_sha256",
+    "policy_digest",
+    "release_digest",
+    "release_id",
+    "claims",
+    "claims_digest",
+    "consumer_context",
+    "assertion",
+    "lease",
+    "retention_expires_at"
+  ],
+  "properties": {
+    "object": { "const": "herald_message" },
+    "version": { "const": 3 },
+    "q": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/q"
+    },
+    "transport_id": { "type": "string", "pattern": "^trn_[0-9a-f]{64}$" },
+    "message_id": { "type": "string", "pattern": "^msg_[0-9a-f]{64}$" },
+    "fingerprint": { "type": "string", "pattern": "^fp_[0-9a-f]{64}$" },
+    "received_at": { "type": "integer", "minimum": 0 },
+    "received_at_ns": { "type": "string", "pattern": "^(?:0|[1-9][0-9]{0,19})$" },
+    "body": { "type": "string", "pattern": "^[A-Za-z0-9_-]*$" },
+    "body_sha256": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+    },
+    "body_length": { "type": "integer", "minimum": 0, "maximum": 1048576 },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 8,
+        "items": { "type": "string", "maxLength": 8192 }
+      }
+    },
+    "headers_sha256": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+    },
+    "policy_digest": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+    },
+    "release_digest": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+    },
+    "release_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "claims": { "type": "array", "maxItems": 32 },
+    "claims_digest": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/digest"
+    },
+    "consumer_context": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:definitions#/$defs/consumer_context"
+    },
+    "assertion": {
+      "$ref": "urn:simplyq:generic-webhook-trigger-v3:herald_ingress_assertion@2"
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lease_id", "lease_epoch", "leased_until"],
+      "properties": {
+        "lease_id": { "type": "string" },
+        "lease_epoch": { "type": "string" },
+        "leased_until": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "retention_expires_at": { "type": "integer", "minimum": 0 }
+  }
+}

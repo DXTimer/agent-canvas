@@ -1,0 +1,111 @@
+{
+  "streamFrames": 300,
+  "attachToViewportP95Ms": 85.81805229187012,
+  "maxNativeViews": 1,
+  "samples": [
+    {
+      "switches": 20,
+      "memory": {
+        "rssMiB": 113.296875,
+        "footprintMiB": 85.29804229736328
+      }
+    },
+    {
+      "switches": 40,
+      "memory": {
+        "rssMiB": 111.34375,
+        "footprintMiB": 73.93866729736328
+      }
+    },
+    {
+      "switches": 60,
+      "memory": {
+        "rssMiB": 108.59375,
+        "footprintMiB": 88.51679229736328
+      }
+    },
+    {
+      "switches": 80,
+      "memory": {
+        "rssMiB": 108.59375,
+        "footprintMiB": 88.46991729736328
+      }
+    },
+    {
+      "switches": 100,
+      "memory": {
+        "rssMiB": 108.671875,
+        "footprintMiB": 88.64179229736328
+      }
+    },
+    {
+      "switches": 120,
+      "memory": {
+        "rssMiB": 108.75,
+        "footprintMiB": 101.28244018554688
+      }
+    },
+    {
+      "switches": 140,
+      "memory": {
+        "rssMiB": 108.765625,
+        "footprintMiB": 101.31366729736328
+      }
+    },
+    {
+      "switches": 160,
+      "memory": {
+        "rssMiB": 108.859375,
+        "footprintMiB": 88.61056518554688
+      }
+    },
+    {
+      "switches": 180,
+      "memory": {
+        "rssMiB": 108.828125,
+        "footprintMiB": 88.46991729736328
+      }
+    },
+    {
+      "switches": 200,
+      "memory": {
+        "rssMiB": 108.828125,
+        "footprintMiB": 88.50116729736328
+      }
+    },
+    {
+      "switches": 220,
+      "memory": {
+        "rssMiB": 108.890625,
+        "footprintMiB": 101.40741729736328
+      }
+    }
+  ],
+  "zoomGridBefore": {
+    "columns": 137,
+    "rows": 44
+  },
+  "streamSeconds": 6.797693967819214,
+  "visibleIdleCPUPercent": 0.5280000000000395,
+  "zoomGridAfter": {
+    "columns": 70,
+    "rows": 21
+  },
+  "staleCloseEvents": 0,
+  "streamBytes": 2457600,
+  "switches": 220,
+  "attachToViewportMedianMs": 70.17302513122559,
+  "streamCPUPercent": 2.196715543637602,
+  "hiddenIdleCPUPercent": 0.042600000000003746,
+  "runtimeCount": 1,
+  "releasedMemory": {
+    "rssMiB": 93.578125,
+    "footprintMiB": 37.2042236328125
+  },
+  "measuredSwitches": 200,
+  "remainingViewers": 0,
+  "ghosttyRevision": "9f62873bf195e4d8a762d768a1405a5f2f7b1697",
+  "architecture": "arm64",
+  "transport": "real rmux, native AppKit GhosttyKit and Metal; isolated shell workload",
+  "date": "2026-10-09T09:11:26.956Z"
+}

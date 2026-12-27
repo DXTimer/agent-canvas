@@ -1,0 +1,7 @@
+.build/
+Package.resolved
+AgentCanvasHost.xcodeproj/
+xcuserdata/
+*.xcuserstate
+.env
+.DS_Store

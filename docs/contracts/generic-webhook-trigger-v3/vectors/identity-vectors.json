@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:identity-vectors",
+  "object": "identity_vectors",
+  "version": 1,
+  "algorithm": {
+    "semantic_fact": "fact_ + SHA256(JCS({semantic_definition_digest,values}))",
+    "dispatch": "dsp_ + SHA256(JCS({semantic_fact_id,authorization_scope_id,replay_generation}))"
+  },
+  "cases": [
+    {
+      "id": "fact-a",
+      "semantic_definition_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "values": ["7001", 9001],
+      "authorization_scope_id": "scope_github_issue",
+      "replay_generation": 0,
+      "semantic_fact_id": "fact_c42b18264373e3d7d12f276bc29c869f16a942567bfd460e06e8d50854489d50",
+      "dispatch_id": "dsp_c9ce12af89abd8536e37ffd036fc928f626a220a785f7dbcc05b1522142092a9"
+    },
+    {
+      "id": "fact-b-different",
+      "semantic_definition_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "values": ["7001", 9002],
+      "authorization_scope_id": "scope_github_issue",
+      "replay_generation": 0,
+      "semantic_fact_id": "fact_687f9d2e58b88fa8c56dd0057eaff14e260be61f45f2a22e58046d5f6c9b19ac",
+      "dispatch_id": "dsp_0aa057656fd7afceb0fd35b81643b6e7b07ff1efb68df676f03761bf99adf5b3"
+    },
+    {
+      "id": "fact-a-replay",
+      "semantic_definition_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "values": ["7001", 9001],
+      "authorization_scope_id": "scope_github_issue",
+      "replay_generation": 1,
+      "semantic_fact_id": "fact_c42b18264373e3d7d12f276bc29c869f16a942567bfd460e06e8d50854489d50",
+      "dispatch_id": "dsp_5714e613b877ca7a59c2fd6b25fb6326e2884bc5bbc212e996a265539db84580"
+    }
+  ],
+  "relations": [
+    ["ordinary-edit", "fact-a", "fact-a", "same_fact_and_dispatch"],
+    ["key-rotation", "fact-a", "fact-a", "same_fact_and_dispatch"],
+    ["endpoint-reincarnation", "fact-a", "fact-a", "same_fact_and_dispatch"],
+    [
+      "explicit-replay",
+      "fact-a",
+      "fact-a-replay",
+      "same_fact_different_dispatch"
+    ],
+    [
+      "different-fact",
+      "fact-a",
+      "fact-b-different",
+      "different_fact_and_dispatch"
+    ]
+  ]
+}

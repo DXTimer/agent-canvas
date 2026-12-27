@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-kokoro-prepare"
+description = "Enables the desktop_kokoro_prepare command without any pre-configured scope."
+commands.allow = ["desktop_kokoro_prepare"]
+
+[[permission]]
+identifier = "deny-desktop-kokoro-prepare"
+description = "Denies the desktop_kokoro_prepare command without any pre-configured scope."
+commands.deny = ["desktop_kokoro_prepare"]

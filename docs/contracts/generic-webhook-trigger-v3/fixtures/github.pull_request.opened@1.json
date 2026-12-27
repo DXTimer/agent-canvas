@@ -1,0 +1,893 @@
+{
+  "fixture_version": 1,
+  "fixture_id": "github.pull_request.opened@1",
+  "non_production_test_secret": "fixture-secret",
+  "evaluation_times": {
+    "admission": 1735689600,
+    "pre_enqueue": 1735689603,
+    "retained_consumption": 1735689604,
+    "settlement": 1735689605
+  },
+  "q": {
+    "service_instance_id": "svc_fixture",
+    "customer_id": "cus_fixture",
+    "endpoint_id": "end_fixture",
+    "incarnation": "inc_fixture"
+  },
+  "policy": {
+    "object": "herald_ingress_policy",
+    "version": 1,
+    "policy_id": "hip_fixture_github",
+    "revision": 1,
+    "mode": "production",
+    "scheme": "github_hmac_sha256_v1",
+    "verifier_version": 1,
+    "secret_ref": "secret://fixture/github",
+    "secret_encoding": "raw",
+    "max_body_bytes": 1048576,
+    "limits": {
+      "max_header_bytes": 65536,
+      "max_header_count": 64,
+      "max_claims": 32,
+      "max_checks": 32,
+      "max_pointer_depth": 16,
+      "max_body_depth": 32,
+      "max_body_nodes": 4096,
+      "max_signature_candidates": 8,
+      "max_selector_output_bytes": 8192,
+      "max_evaluation_work": 50000
+    },
+    "required_headers": [
+      {
+        "name": "x-hub-signature-256",
+        "multiplicity": "exactly_one",
+        "role": "signature"
+      }
+    ],
+    "selectors": [
+      {
+        "id": "c_action",
+        "source": "body_pointer",
+        "pointer": "/action",
+        "type": "string",
+        "required": true,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_repo_id",
+        "source": "body_pointer",
+        "pointer": "/repository/id",
+        "type": "uint64",
+        "required": true,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_pr_id",
+        "source": "body_pointer",
+        "pointer": "/pull_request/id",
+        "type": "uint64",
+        "required": false,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_sender_id",
+        "source": "body_pointer",
+        "pointer": "/sender/id",
+        "type": "uint64",
+        "required": true,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_pr_state",
+        "source": "body_pointer",
+        "pointer": "/pull_request/state",
+        "type": "string",
+        "required": true,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      }
+    ],
+    "checks": [
+      {
+        "id": "check_repo",
+        "selector": "c_repo_id",
+        "operator": "equals",
+        "value": 7001
+      },
+      {
+        "id": "check_action",
+        "selector": "c_action",
+        "operator": "equals",
+        "value": "opened"
+      },
+      {
+        "id": "check_state",
+        "selector": "c_pr_state",
+        "operator": "equals",
+        "value": "open"
+      }
+    ]
+  },
+  "output_contract": {
+    "object": "canvas_output_contract",
+    "id": "github.pull_request.opened.output",
+    "version": 1,
+    "digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+    "fields": [
+      {
+        "id": "repository_id",
+        "type": "uint64"
+      },
+      {
+        "id": "pull_request_id",
+        "type": "uint64"
+      },
+      {
+        "id": "action",
+        "type": "string"
+      },
+      {
+        "id": "pr_state",
+        "type": "string"
+      }
+    ]
+  },
+  "workflow_document": {
+    "id": "wf_support",
+    "version": 4,
+    "steps": [
+      "fixture"
+    ]
+  },
+  "manifest": {
+    "object": "canvas_trigger_manifest",
+    "format_version": 1,
+    "content_manifest_version": 1,
+    "trigger_id": "trg_pr",
+    "event_key": "github.pull_request.opened@1",
+    "transport": {
+      "kind": "herald_http_v3",
+      "endpoint_id": "end_fixture",
+      "policy_digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77"
+    },
+    "source": {
+      "source_id": "src_github",
+      "source_revision": 3
+    },
+    "selectors": [
+      {
+        "claim_id": "c_repo_id",
+        "input_id": "repository_id",
+        "type": "uint64"
+      },
+      {
+        "claim_id": "c_pr_id",
+        "input_id": "pull_request_id",
+        "type": "uint64"
+      },
+      {
+        "claim_id": "c_action",
+        "input_id": "action",
+        "type": "string"
+      },
+      {
+        "claim_id": "c_pr_state",
+        "input_id": "pr_state",
+        "type": "string"
+      }
+    ],
+    "checks": [
+      {
+        "claim_id": "c_repo_id",
+        "operator": "equals",
+        "value": 7001
+      },
+      {
+        "claim_id": "c_action",
+        "operator": "equals",
+        "value": "opened"
+      },
+      {
+        "claim_id": "c_pr_state",
+        "operator": "equals",
+        "value": "open"
+      }
+    ],
+    "extract": [
+      {
+        "claim_id": "c_repo_id",
+        "input_id": "repository_id",
+        "type": "uint64"
+      },
+      {
+        "claim_id": "c_pr_id",
+        "input_id": "pull_request_id",
+        "type": "uint64"
+      },
+      {
+        "claim_id": "c_action",
+        "input_id": "action",
+        "type": "string"
+      },
+      {
+        "claim_id": "c_pr_state",
+        "input_id": "pr_state",
+        "type": "string"
+      }
+    ],
+    "output_contract": {
+      "id": "github.pull_request.opened.output",
+      "version": 1,
+      "digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+      "fields": [
+        {
+          "id": "repository_id",
+          "type": "uint64"
+        },
+        {
+          "id": "pull_request_id",
+          "type": "uint64"
+        },
+        {
+          "id": "action",
+          "type": "string"
+        },
+        {
+          "id": "state",
+          "type": "string"
+        }
+      ]
+    },
+    "semantic_identity": {
+      "namespace": "github.pull_request",
+      "version": 1,
+      "parts": [
+        "c_repo_id",
+        "c_pr_id"
+      ],
+      "constraints": {
+        "all": [
+          {
+            "pointer": "/repository/id",
+            "operator": "equals",
+            "value": 7001
+          },
+          {
+            "pointer": "/action",
+            "operator": "equals",
+            "value": "opened"
+          },
+          {
+            "pointer": "/pull_request/state",
+            "operator": "equals",
+            "value": "open"
+          },
+          {
+            "pointer": "/pull_request/id",
+            "operator": "positive_integer"
+          }
+        ]
+      }
+    },
+    "provider_recipe": {
+      "id": "github_hmac_sha256_v1",
+      "version": 1
+    },
+    "authorization_scope_id": "scope_github_pull_request"
+  },
+  "release": {
+    "object": "canvas_trigger_release",
+    "format_version": 1,
+    "release_id": "rel_pr",
+    "trigger_id": "trg_pr",
+    "manifest_digest": "sha256:0f0c64965dee6e3f8d19d7a50c0f1a95f7cec15693604816ed34ad461c375fe2",
+    "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+    "source_id": "src_github",
+    "source_revision": 3,
+    "workflow_id": "wf_support",
+    "workflow_version": 4,
+    "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+    "binding_id": "bnd_pr",
+    "binding_revision": 1,
+    "author": "fixture-author",
+    "created_at": "1735689500",
+    "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+    "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+    "authorization_scope_id": "scope_github_pull_request"
+  },
+  "binding": {
+    "object": "canvas_workflow_binding",
+    "format_version": 1,
+    "binding_id": "bnd_pr",
+    "workflow_id": "wf_support",
+    "workflow_version": 4,
+    "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+    "trigger_id": "trg_pr",
+    "release_id": "rel_pr",
+    "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+    "source_id": "src_github",
+    "source_revision": 3,
+    "binding_revision": 1,
+    "state": "active",
+    "created_at": "1735689500",
+    "input_map": [
+      {
+        "input_id": "repository_id",
+        "claim_id": "c_repo_id",
+        "type": "uint64"
+      },
+      {
+        "input_id": "pull_request_id",
+        "claim_id": "c_pr_id",
+        "type": "uint64"
+      },
+      {
+        "input_id": "action",
+        "claim_id": "c_action",
+        "type": "string"
+      },
+      {
+        "input_id": "pr_state",
+        "claim_id": "c_pr_state",
+        "type": "string"
+      }
+    ],
+    "authorization_scope_id": "scope_github_pull_request"
+  },
+  "raw_request": {
+    "body_base64": "eyJhY3Rpb24iOiJvcGVuZWQiLCJwdWxsX3JlcXVlc3QiOnsiaWQiOjkxMDEsIm51bWJlciI6NywidGl0bGUiOiJXZWJob29rIGNvbnRyYWN0IHRlc3QiLCJzdGF0ZSI6Im9wZW4ifSwicmVwb3NpdG9yeSI6eyJpZCI6NzAwMSwiZnVsbF9uYW1lIjoiYWNtZS93aWRnZXRzIn0sInNlbmRlciI6eyJpZCI6MTAxfX0",
+    "headers": {
+      "content-type": [
+        "application/json"
+      ],
+      "x-github-delivery": [
+        "fixture-pr-01"
+      ],
+      "x-github-event": [
+        "pull_request"
+      ],
+      "x-hub-signature-256": [
+        "sha256=4ac0822b12ffb4f63228f4106f17188c4ab26325651bb9f7b64d6fa9dd2fee63"
+      ]
+    }
+  },
+  "assertion_key": {
+    "kid": "hak_fixture",
+    "key_version": "7",
+    "ring_revision": "12"
+  },
+  "expected": {
+    "claims": [
+      {
+        "id": "c_action",
+        "type": "string",
+        "value": "opened",
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_repo_id",
+        "type": "uint64",
+        "value": 7001,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_pr_id",
+        "type": "uint64",
+        "value": 9101,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_sender_id",
+        "type": "uint64",
+        "value": 101,
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      },
+      {
+        "id": "c_pr_state",
+        "type": "string",
+        "value": "open",
+        "integrity": "authenticated_body",
+        "authority": "authenticated"
+      }
+    ],
+    "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+    "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+    "fingerprint": "fp_dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+    "policy_digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+    "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+    "claims_digest": "sha256:daf67feee8ff81b5b8b852ca2d3eea5e83d371daa64d0dae701e1ae76b1c1981",
+    "assertion_payload": {
+      "object": "herald_ingress_assertion_payload",
+      "version": 2,
+      "alg": "Ed25519",
+      "kid": "hak_fixture",
+      "key_version": "7",
+      "ring_revision": "12",
+      "mode": "production",
+      "audience": "end_fixture",
+      "q": {
+        "service_instance_id": "svc_fixture",
+        "customer_id": "cus_fixture",
+        "endpoint_id": "end_fixture",
+        "incarnation": "inc_fixture"
+      },
+      "policy": {
+        "digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+        "revision": 1
+      },
+      "registry_revision": "9",
+      "security_revision": "4",
+      "auth": {
+        "scheme": "github_hmac_sha256_v1",
+        "verifier_version": "1",
+        "key_id": "prov_fixture",
+        "key_version": "1"
+      },
+      "transport": {
+        "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+        "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+        "body_sha256": "sha256:dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+        "body_length": 176,
+        "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+        "replay_generation": 0
+      },
+      "consumer_context": {
+        "source_id": "src_github",
+        "source_revision": 3,
+        "release_id": "rel_pr",
+        "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+        "workflow_id": "wf_support",
+        "workflow_version": 4,
+        "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+        "trigger_id": "trg_pr",
+        "binding_id": "bnd_pr",
+        "binding_revision": 1,
+        "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+        "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+        "authorization_scope_id": "scope_github_pull_request",
+        "admission_fence": 4
+      },
+      "claims": [
+        {
+          "id": "c_action",
+          "type": "string",
+          "value": "opened",
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_repo_id",
+          "type": "uint64",
+          "value": 7001,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_pr_id",
+          "type": "uint64",
+          "value": 9101,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_sender_id",
+          "type": "uint64",
+          "value": 101,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_pr_state",
+          "type": "string",
+          "value": "open",
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        }
+      ],
+      "claims_digest": "sha256:daf67feee8ff81b5b8b852ca2d3eea5e83d371daa64d0dae701e1ae76b1c1981",
+      "times": {
+        "received_at": "1735689600",
+        "verified_at": "1735689601",
+        "issued_at": "1735689602",
+        "provider_timestamp": null,
+        "expires_at": "1767225600",
+        "retention_expires_at": "1767225600"
+      }
+    },
+    "assertion_signature": "V7OI4PnThHldpjgI8nV64IlVfB48MFX8E6RUyoWGdHZv7uZJOO90yN0xs6pIT2mJ3x8iFaflqo4fsF5OH6X1Cg",
+    "assertion": {
+      "object": "herald_ingress_assertion",
+      "version": 2,
+      "alg": "Ed25519",
+      "kid": "hak_fixture",
+      "payload": {
+        "object": "herald_ingress_assertion_payload",
+        "version": 2,
+        "alg": "Ed25519",
+        "kid": "hak_fixture",
+        "key_version": "7",
+        "ring_revision": "12",
+        "mode": "production",
+        "audience": "end_fixture",
+        "q": {
+          "service_instance_id": "svc_fixture",
+          "customer_id": "cus_fixture",
+          "endpoint_id": "end_fixture",
+          "incarnation": "inc_fixture"
+        },
+        "policy": {
+          "digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+          "revision": 1
+        },
+        "registry_revision": "9",
+        "security_revision": "4",
+        "auth": {
+          "scheme": "github_hmac_sha256_v1",
+          "verifier_version": "1",
+          "key_id": "prov_fixture",
+          "key_version": "1"
+        },
+        "transport": {
+          "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+          "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+          "body_sha256": "sha256:dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+          "body_length": 176,
+          "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+          "replay_generation": 0
+        },
+        "consumer_context": {
+          "source_id": "src_github",
+          "source_revision": 3,
+          "release_id": "rel_pr",
+          "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+          "workflow_id": "wf_support",
+          "workflow_version": 4,
+          "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+          "trigger_id": "trg_pr",
+          "binding_id": "bnd_pr",
+          "binding_revision": 1,
+          "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+          "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+          "authorization_scope_id": "scope_github_pull_request",
+          "admission_fence": 4
+        },
+        "claims": [
+          {
+            "id": "c_action",
+            "type": "string",
+            "value": "opened",
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_repo_id",
+            "type": "uint64",
+            "value": 7001,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_pr_id",
+            "type": "uint64",
+            "value": 9101,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_sender_id",
+            "type": "uint64",
+            "value": 101,
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          },
+          {
+            "id": "c_pr_state",
+            "type": "string",
+            "value": "open",
+            "integrity": "authenticated_body",
+            "authority": "authenticated"
+          }
+        ],
+        "claims_digest": "sha256:daf67feee8ff81b5b8b852ca2d3eea5e83d371daa64d0dae701e1ae76b1c1981",
+        "times": {
+          "received_at": "1735689600",
+          "verified_at": "1735689601",
+          "issued_at": "1735689602",
+          "provider_timestamp": null,
+          "expires_at": "1767225600",
+          "retention_expires_at": "1767225600"
+        }
+      },
+      "signature": "V7OI4PnThHldpjgI8nV64IlVfB48MFX8E6RUyoWGdHZv7uZJOO90yN0xs6pIT2mJ3x8iFaflqo4fsF5OH6X1Cg"
+    },
+    "message": {
+      "object": "herald_message",
+      "version": 3,
+      "q": {
+        "service_instance_id": "svc_fixture",
+        "customer_id": "cus_fixture",
+        "endpoint_id": "end_fixture",
+        "incarnation": "inc_fixture"
+      },
+      "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+      "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+      "fingerprint": "fp_dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+      "received_at": 1735689600,
+      "received_at_ns": "1735689600000000000",
+      "body": "eyJhY3Rpb24iOiJvcGVuZWQiLCJwdWxsX3JlcXVlc3QiOnsiaWQiOjkxMDEsIm51bWJlciI6NywidGl0bGUiOiJXZWJob29rIGNvbnRyYWN0IHRlc3QiLCJzdGF0ZSI6Im9wZW4ifSwicmVwb3NpdG9yeSI6eyJpZCI6NzAwMSwiZnVsbF9uYW1lIjoiYWNtZS93aWRnZXRzIn0sInNlbmRlciI6eyJpZCI6MTAxfX0",
+      "body_sha256": "sha256:dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+      "body_length": 176,
+      "headers": {
+        "content-type": [
+          "application/json"
+        ],
+        "x-github-delivery": [
+          "fixture-pr-01"
+        ],
+        "x-github-event": [
+          "pull_request"
+        ],
+        "x-hub-signature-256": [
+          "sha256=4ac0822b12ffb4f63228f4106f17188c4ab26325651bb9f7b64d6fa9dd2fee63"
+        ]
+      },
+      "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+      "policy_digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+      "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+      "release_id": "rel_pr",
+      "claims": [
+        {
+          "id": "c_action",
+          "type": "string",
+          "value": "opened",
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_repo_id",
+          "type": "uint64",
+          "value": 7001,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_pr_id",
+          "type": "uint64",
+          "value": 9101,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_sender_id",
+          "type": "uint64",
+          "value": 101,
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        },
+        {
+          "id": "c_pr_state",
+          "type": "string",
+          "value": "open",
+          "integrity": "authenticated_body",
+          "authority": "authenticated"
+        }
+      ],
+      "lease": {
+        "lease_id": "lease_fixture",
+        "lease_epoch": "1",
+        "leased_until": 1735689900
+      },
+      "retention_expires_at": 1767225600,
+      "consumer_context": {
+        "source_id": "src_github",
+        "source_revision": 3,
+        "release_id": "rel_pr",
+        "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+        "workflow_id": "wf_support",
+        "workflow_version": 4,
+        "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+        "trigger_id": "trg_pr",
+        "binding_id": "bnd_pr",
+        "binding_revision": 1,
+        "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+        "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+        "authorization_scope_id": "scope_github_pull_request",
+        "admission_fence": 4
+      },
+      "assertion": {
+        "object": "herald_ingress_assertion",
+        "version": 2,
+        "alg": "Ed25519",
+        "kid": "hak_fixture",
+        "payload": {
+          "object": "herald_ingress_assertion_payload",
+          "version": 2,
+          "alg": "Ed25519",
+          "kid": "hak_fixture",
+          "key_version": "7",
+          "ring_revision": "12",
+          "mode": "production",
+          "audience": "end_fixture",
+          "q": {
+            "service_instance_id": "svc_fixture",
+            "customer_id": "cus_fixture",
+            "endpoint_id": "end_fixture",
+            "incarnation": "inc_fixture"
+          },
+          "policy": {
+            "digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+            "revision": 1
+          },
+          "registry_revision": "9",
+          "security_revision": "4",
+          "auth": {
+            "scheme": "github_hmac_sha256_v1",
+            "verifier_version": "1",
+            "key_id": "prov_fixture",
+            "key_version": "1"
+          },
+          "transport": {
+            "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+            "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+            "body_sha256": "sha256:dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+            "body_length": 176,
+            "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+            "replay_generation": 0
+          },
+          "consumer_context": {
+            "source_id": "src_github",
+            "source_revision": 3,
+            "release_id": "rel_pr",
+            "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+            "workflow_id": "wf_support",
+            "workflow_version": 4,
+            "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+            "trigger_id": "trg_pr",
+            "binding_id": "bnd_pr",
+            "binding_revision": 1,
+            "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+            "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+            "authorization_scope_id": "scope_github_pull_request",
+            "admission_fence": 4
+          },
+          "claims": [
+            {
+              "id": "c_action",
+              "type": "string",
+              "value": "opened",
+              "integrity": "authenticated_body",
+              "authority": "authenticated"
+            },
+            {
+              "id": "c_repo_id",
+              "type": "uint64",
+              "value": 7001,
+              "integrity": "authenticated_body",
+              "authority": "authenticated"
+            },
+            {
+              "id": "c_pr_id",
+              "type": "uint64",
+              "value": 9101,
+              "integrity": "authenticated_body",
+              "authority": "authenticated"
+            },
+            {
+              "id": "c_sender_id",
+              "type": "uint64",
+              "value": 101,
+              "integrity": "authenticated_body",
+              "authority": "authenticated"
+            },
+            {
+              "id": "c_pr_state",
+              "type": "string",
+              "value": "open",
+              "integrity": "authenticated_body",
+              "authority": "authenticated"
+            }
+          ],
+          "claims_digest": "sha256:daf67feee8ff81b5b8b852ca2d3eea5e83d371daa64d0dae701e1ae76b1c1981",
+          "times": {
+            "received_at": "1735689600",
+            "verified_at": "1735689601",
+            "issued_at": "1735689602",
+            "provider_timestamp": null,
+            "expires_at": "1767225600",
+            "retention_expires_at": "1767225600"
+          }
+        },
+        "signature": "V7OI4PnThHldpjgI8nV64IlVfB48MFX8E6RUyoWGdHZv7uZJOO90yN0xs6pIT2mJ3x8iFaflqo4fsF5OH6X1Cg"
+      },
+      "claims_digest": "sha256:daf67feee8ff81b5b8b852ca2d3eea5e83d371daa64d0dae701e1ae76b1c1981"
+    },
+    "envelope": {
+      "object": "herald_envelope",
+      "version": 1,
+      "q": {
+        "service_instance_id": "svc_fixture",
+        "customer_id": "cus_fixture",
+        "endpoint_id": "end_fixture",
+        "incarnation": "inc_fixture"
+      },
+      "transport_id": "trn_c9082acee4b2bb283d1fac4fe2d365fc0e1f199d33718822c4c724d838bd3673",
+      "message_id": "msg_75d431b8a7d7ce39c0e395d76c3c2436dc166bf37379c16d636f2b2d5da045db",
+      "body_sha256": "sha256:dadda2519292a693bf5fde460c06262f02a04107b947ee70b04e8d2bea114358",
+      "body_length": 176,
+      "headers_sha256": "sha256:1bcfb717a0c88b6bd56f67ae34589e0196d657e771ac5d7a906a992dddf8bd77",
+      "ciphertext": "AQID",
+      "nonce": "AQIDBAUGBwgJCgsM",
+      "key_version": "7",
+      "policy_digest": "sha256:66949c248d676a78280291ca64689cbd8ba83f1f0c9659fe2c0f58bed7450c77",
+      "consumer_context": {
+        "source_id": "src_github",
+        "source_revision": 3,
+        "release_id": "rel_pr",
+        "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+        "workflow_id": "wf_support",
+        "workflow_version": 4,
+        "workflow_digest": "sha256:c5ec53c13b274d45cc46cd0f411e5dfd37badd3b060fc2f4f9309cee4d645cfd",
+        "trigger_id": "trg_pr",
+        "binding_id": "bnd_pr",
+        "binding_revision": 1,
+        "output_contract_digest": "sha256:ef9d4ce713e002447d53a9e5808219e95b3db27ff5231376080bf7591876dd07",
+        "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+        "authorization_scope_id": "scope_github_pull_request",
+        "admission_fence": 4
+      }
+    },
+    "identity": {
+      "semantic_definition_digest": "sha256:4ef9ad4a118841263c8587fb354cf3aad2cf1ca01b71fd558b1e7471090c4740",
+      "semantic_fact_id": "fact_daed7db0ee803df726d9f133ee8cf58387f08b6e5e7349971cbb3c31c6f21b6a",
+      "authorization_scope_id": "scope_github_pull_request",
+      "dispatch_id": "dsp_5c2d63fe1ad8c974eec9d4e0f14dde11641e1bb034d2dc6d64ee48b2e01e2e3b",
+      "replay_generation": 0
+    },
+    "output": {
+      "repository_id": 7001,
+      "pull_request_id": 9101,
+      "action": "opened",
+      "pr_state": "open"
+    },
+    "workflow_inputs": {
+      "workflow_id": "wf_support",
+      "workflow_version": 4,
+      "inputs": {
+        "repository_id": 7001,
+        "pull_request_id": 9101,
+        "action": "opened",
+        "pr_state": "open"
+      }
+    }
+  },
+  "lifecycle": {
+    "object": "canvas_release_lifecycle",
+    "format_version": 1,
+    "release_id": "rel_pr",
+    "release_digest": "sha256:abe396d7fa1b4d01a3ee04091a60dcb734e4034c5383bbfc9134e333311fad7a",
+    "state": "published",
+    "admission_fence": 4,
+    "published_at": "1735689550",
+    "retired_at": null,
+    "revoke_at": null,
+    "invalidate_prior": false,
+    "reason": null,
+    "authority": {
+      "id": "lca_fixture",
+      "revision": 4,
+      "key_id": "lak_fixture",
+      "scheme": "hmac-sha256",
+      "signature": "6d13f5d71d90cbff5eb797e0d2e49ad202f3d23a845fba6d0079a0cfdab4321a"
+    },
+    "authorization_revision": 4,
+    "retirement_cutoff": 4
+  }
+}

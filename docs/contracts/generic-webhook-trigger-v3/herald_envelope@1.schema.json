@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:simplyq:generic-webhook-trigger-v3:herald_envelope@1",
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "q": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_instance_id",
+        "customer_id",
+        "endpoint_id",
+        "incarnation"
+      ],
+      "properties": {
+        "service_instance_id": { "type": "string" },
+        "customer_id": { "type": "string" },
+        "endpoint_id": { "type": "string" },
+        "incarnation": { "type": "string" }
+      }
+    },
+    "consumer_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_revision",
+        "release_id",
+        "release_digest",
+        "workflow_id",
+        "workflow_version",
+        "workflow_digest",
+        "trigger_id",
+        "binding_id",
+        "binding_revision",
+        "output_contract_digest",
+        "semantic_definition_digest",
+        "authorization_scope_id",
+        "admission_fence"
+      ],
+      "properties": {
+        "source_id": { "type": "string" },
+        "source_revision": { "type": "integer", "minimum": 1 },
+        "release_id": { "type": "string" },
+        "release_digest": { "$ref": "#/$defs/digest" },
+        "workflow_id": { "type": "string" },
+        "workflow_version": { "type": "integer", "minimum": 1 },
+        "workflow_digest": { "$ref": "#/$defs/digest" },
+        "trigger_id": { "type": "string" },
+        "binding_id": { "type": "string" },
+        "binding_revision": { "type": "integer", "minimum": 1 },
+        "output_contract_digest": { "$ref": "#/$defs/digest" },
+        "semantic_definition_digest": { "$ref": "#/$defs/digest" },
+        "authorization_scope_id": {
+          "type": "string",
+          "pattern": "^scope_[a-z0-9_-]{1,63}$"
+        },
+        "admission_fence": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object",
+    "version",
+    "q",
+    "transport_id",
+    "message_id",
+    "body_sha256",
+    "body_length",
+    "headers_sha256",
+    "ciphertext",
+    "nonce",
+    "key_version",
+    "policy_digest",
+    "consumer_context"
+  ],
+  "properties": {
+    "object": { "const": "herald_envelope" },
+    "version": { "const": 1 },
+    "q": { "$ref": "#/$defs/q" },
+    "transport_id": { "type": "string" },
+    "message_id": { "type": "string" },
+    "body_sha256": { "$ref": "#/$defs/digest" },
+    "body_length": { "type": "integer", "minimum": 0, "maximum": 1048576 },
+    "headers_sha256": { "$ref": "#/$defs/digest" },
+    "ciphertext": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+    "key_version": { "type": "string" },
+    "policy_digest": { "$ref": "#/$defs/digest" },
+    "consumer_context": { "$ref": "#/$defs/consumer_context" }
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design before implementation"
+  short_description: "Design around user goals and test the experience"
+policy:
+  allow_implicit_invocation: true

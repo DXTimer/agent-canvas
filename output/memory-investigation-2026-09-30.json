@@ -1,0 +1,2422 @@
+{
+  "date": "2026-09-30",
+  "process": {
+    "pid": 11875,
+    "name": "com.apple.WebKit.WebContent",
+    "app": "Agent Canvas development desktop",
+    "url": "http://localhost:5173"
+  },
+  "initialPhysicalFootprint": "11.7 GiB, mostly WebKit malloc and swapped out",
+  "finding": "React development User Timing measures accumulate serialized component prop diffs without explicit cleanup.",
+  "before": [
+    {
+      "at": 3491890,
+      "desktop": true,
+      "count": 3452067,
+      "marks": 0,
+      "counts": {
+        "Update": 6334,
+        "Reconnect": 12,
+        "Mount": 76,
+        "\u200bFleetControlFrame": 11639,
+        "\u200bRootConversationShell": 11639,
+        "\u200bHostHumanActionsProvider": 11639,
+        "\u200bAppShell": 11639,
+        "\u200bIconButton": 371883,
+        "\u200bProductTopNav": 11639,
+        "\u200bLayoutHeader": 37717,
+        "\u200bStack": 585487,
+        "\u200bLayout": 34917,
+        "\u200bAreaProvider": 69834,
+        "\u200bHStack": 329315,
+        "\u200bButton": 558128,
+        "\u200bLayoutPanel": 23278,
+        "\u200bWorkspaceSideNav": 11639,
+        "\u200bSideNav": 14187,
+        "\u200bStackItem": 111742,
+        "\u200bNavItemElement": 141870,
+        "\u200bSideNavSection": 42561,
+        "\u200bSideNavItem": 141870,
+        "\u200bLayoutContent": 34917,
+        "\u200bVStack": 442703,
+        "\u200bSessionsView": 11639,
+        "\u200bSessionListPanel": 11639,
+        "\u200bWorkspaceSurface": 93112,
+        "\u200bSessionsPartialBanner": 11639,
+        "\u200bSessionDetailBody": 11639,
+        "\u200bSessionDiscoveryButton": 11639,
+        "\u200bTextInput": 11639,
+        "\u200bTerminalSessionChrome": 13039,
+        "\u200bSessionActionsPopover": 13039,
+        "\u200bPopover": 26078,
+        "\u200bSessionMetadataPopover": 13039,
+        "\u200bSessionMetadataContent": 13039,
+        "\u200bMetadataRow": 13040,
+        "\u200bSessionRelocationStatus": 13039,
+        "\u200bField": 1183,
+        "\u200bCodingConversationColumn": 1,
+        "\u200bSessionRichView": 1,
+        "\u200bCenter": 1,
+        "\u200bTerminalInputBar": 1,
+        "\u200bComposerApprovalPanel": 1,
+        "\u200bBadge": 1,
+        "\u200bList": 51549,
+        "\u200bListItem": 27880,
+        "\u200bItem": 13245,
+        "\u200bSegmentedControl": 13036,
+        "\u200bTerminalReviewAction": 9236,
+        "\u200bText": 4634,
+        "Update Blocked": 704,
+        "\u200bLatestReplySpeakControl": 6472,
+        "\u200bTooltip": 13016,
+        "\u200bTerminalZoomButton": 26039,
+        "\u200bToken": 423,
+        "Cascading Update": 279,
+        "\u200bHeading": 262,
+        "\u200bStatusDot": 71,
+        "\u200bSessionTerminalPane": 38,
+        "\u200bTruncatedText": 1,
+        "Unmount": 12,
+        "Disconnect": 6,
+        "\u200bIconFromRegistry": 1,
+        "\u200bBanner": 50
+      },
+      "sizes": [
+        {
+          "name": "Update",
+          "bytes": 131
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bSessionListPanel",
+          "bytes": 61126
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 266
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bTooltip",
+          "bytes": 159
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bSessionMetadataPopover",
+          "bytes": 3577
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bList",
+          "bytes": 156
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bSessionMetadataPopover",
+          "bytes": 3577
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 255
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bSessionRelocationStatus",
+          "bytes": 3578
+        },
+        {
+          "name": "\u200bPopover",
+          "bytes": 249
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bSessionMetadataContent",
+          "bytes": 3136
+        },
+        {
+          "name": "\u200bItem",
+          "bytes": 482
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bLayoutPanel",
+          "bytes": 163
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bTooltip",
+          "bytes": 159
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bSessionListPanel",
+          "bytes": 61055
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 266
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 241
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bSessionActionsPopover",
+          "bytes": 3576
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 258
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSessionsPartialBanner",
+          "bytes": 60972
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bLayout",
+          "bytes": 192
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 242
+        }
+      ],
+      "receivedAt": 1790773189.4752362
+    },
+    {
+      "at": 30873,
+      "desktop": true,
+      "count": 91084,
+      "marks": 0,
+      "counts": {
+        "Update Blocked": 17,
+        "Reconnect": 4,
+        "Mount": 22,
+        "\u200bHostHumanActionsProvider": 320,
+        "\u200bFleetControlFrame": 320,
+        "\u200bRootConversationShell": 320,
+        "\u200bAppShell": 320,
+        "\u200bProductTopNav": 320,
+        "\u200bIconButton": 9893,
+        "\u200bStackItem": 2904,
+        "\u200bStack": 15641,
+        "\u200bLayout": 960,
+        "\u200bButton": 14418,
+        "\u200bLayoutHeader": 978,
+        "\u200bAreaProvider": 1920,
+        "\u200bHStack": 8733,
+        "\u200bLayoutPanel": 640,
+        "\u200bSideNav": 357,
+        "\u200bSideNavItem": 3570,
+        "\u200bNavItemElement": 3570,
+        "\u200bWorkspaceSideNav": 320,
+        "\u200bSideNavSection": 1071,
+        "\u200bSessionsView": 320,
+        "\u200bSessionListPanel": 320,
+        "\u200bVStack": 11873,
+        "\u200bLayoutContent": 960,
+        "\u200bWorkspaceSurface": 2560,
+        "\u200bSessionDiscoveryButton": 320,
+        "\u200bSessionsPartialBanner": 320,
+        "\u200bTextInput": 320,
+        "\u200bSessionDetailBody": 320,
+        "\u200bSessionMetadataContent": 329,
+        "\u200bText": 111,
+        "\u200bPopover": 658,
+        "\u200bSessionMetadataPopover": 329,
+        "\u200bTerminalSessionChrome": 329,
+        "\u200bMetadataRow": 329,
+        "\u200bSessionRelocationStatus": 329,
+        "\u200bSessionActionsPopover": 329,
+        "Update": 190,
+        "\u200bBadge": 1,
+        "\u200bField": 34,
+        "\u200bItem": 351,
+        "\u200bListItem": 778,
+        "\u200bList": 1420,
+        "\u200bSegmentedControl": 326,
+        "\u200bTerminalReviewAction": 326,
+        "Promise Resolved": 1,
+        "\u200bTooltip": 315,
+        "\u200bTerminalZoomButton": 630,
+        "\u200bHeading": 7,
+        "Cascading Update": 15,
+        "\u200bToken": 11,
+        "Unmount": 1,
+        "\u200bStatusDot": 4
+      },
+      "sizes": [
+        {
+          "name": "Update Blocked",
+          "bytes": 131
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 262
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bSegmentedControl",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bLayout",
+          "bytes": 316
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bLayout",
+          "bytes": 186
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 266
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bTerminalSessionChrome",
+          "bytes": 3907
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 211
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 241
+        },
+        {
+          "name": "\u200bSessionsView",
+          "bytes": 61517
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 258
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 274
+        },
+        {
+          "name": "\u200bSessionDiscoveryButton",
+          "bytes": 247
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bList",
+          "bytes": 156
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 264
+        },
+        {
+          "name": "\u200bFleetControlFrame",
+          "bytes": 61097
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 211
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 258
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bTerminalReviewAction",
+          "bytes": 3575
+        },
+        {
+          "name": "\u200bLayoutPanel",
+          "bytes": 163
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        }
+      ],
+      "receivedAt": 1790773220.860786
+    },
+    {
+      "at": 60902,
+      "desktop": true,
+      "count": 157634,
+      "marks": 0,
+      "counts": {
+        "Update Blocked": 28,
+        "Reconnect": 4,
+        "Mount": 32,
+        "\u200bRootConversationShell": 549,
+        "\u200bHostHumanActionsProvider": 549,
+        "\u200bFleetControlFrame": 549,
+        "\u200bAppShell": 549,
+        "\u200bLayout": 1647,
+        "\u200bLayoutHeader": 1689,
+        "\u200bStack": 27034,
+        "\u200bIconButton": 17088,
+        "\u200bStackItem": 5025,
+        "\u200bAreaProvider": 3294,
+        "\u200bHStack": 15143,
+        "\u200bProductTopNav": 549,
+        "\u200bButton": 24903,
+        "\u200bWorkspaceSideNav": 549,
+        "\u200bSideNav": 620,
+        "\u200bSideNavSection": 1860,
+        "\u200bLayoutPanel": 1098,
+        "\u200bSideNavItem": 6200,
+        "\u200bNavItemElement": 6200,
+        "\u200bVStack": 20543,
+        "\u200bLayoutContent": 1647,
+        "\u200bSessionListPanel": 549,
+        "\u200bWorkspaceSurface": 4392,
+        "\u200bSessionsView": 549,
+        "\u200bTextInput": 549,
+        "\u200bSessionDiscoveryButton": 549,
+        "\u200bSessionsPartialBanner": 549,
+        "\u200bSessionDetailBody": 549,
+        "\u200bPopover": 1140,
+        "\u200bText": 209,
+        "\u200bMetadataRow": 570,
+        "\u200bSessionMetadataPopover": 570,
+        "\u200bTerminalSessionChrome": 570,
+        "\u200bSessionMetadataContent": 570,
+        "\u200bSessionRelocationStatus": 570,
+        "\u200bSessionActionsPopover": 570,
+        "Update": 326,
+        "\u200bBadge": 1,
+        "\u200bField": 68,
+        "\u200bListItem": 1440,
+        "\u200bList": 2484,
+        "\u200bItem": 654,
+        "\u200bSegmentedControl": 567,
+        "\u200bTerminalReviewAction": 567,
+        "Promise Resolved": 1,
+        "\u200bTerminalZoomButton": 1112,
+        "\u200bTooltip": 556,
+        "\u200bHeading": 9,
+        "Cascading Update": 17,
+        "\u200bToken": 20,
+        "Unmount": 1,
+        "\u200bStatusDot": 7
+      },
+      "sizes": [
+        {
+          "name": "Update Blocked",
+          "bytes": 131
+        },
+        {
+          "name": "\u200bSessionMetadataContent",
+          "bytes": 3036
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 262
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 220
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 211
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bListItem",
+          "bytes": 401
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 404
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 404
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 271
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bTerminalReviewAction",
+          "bytes": 3575
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 264
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 271
+        },
+        {
+          "name": "\u200bList",
+          "bytes": 156
+        }
+      ],
+      "receivedAt": 1790773250.882866
+    },
+    {
+      "at": 90942,
+      "desktop": true,
+      "count": 239663,
+      "marks": 0,
+      "counts": {
+        "Update Blocked": 43,
+        "Mount": 36,
+        "Reconnect": 4,
+        "\u200bHostHumanActionsProvider": 830,
+        "\u200bRootConversationShell": 830,
+        "\u200bFleetControlFrame": 830,
+        "\u200bAppShell": 830,
+        "\u200bButton": 37683,
+        "\u200bHStack": 23098,
+        "\u200bAreaProvider": 4980,
+        "\u200bStackItem": 7599,
+        "\u200bIconButton": 25871,
+        "\u200bLayout": 2490,
+        "\u200bProductTopNav": 830,
+        "\u200bStack": 41133,
+        "\u200bLayoutHeader": 2550,
+        "\u200bSideNavItem": 9450,
+        "\u200bSideNavSection": 2835,
+        "\u200bWorkspaceSideNav": 830,
+        "\u200bLayoutPanel": 1660,
+        "\u200bNavItemElement": 9450,
+        "\u200bSideNav": 945,
+        "\u200bSessionListPanel": 830,
+        "\u200bSessionsView": 830,
+        "\u200bLayoutContent": 2490,
+        "\u200bVStack": 31267,
+        "\u200bWorkspaceSurface": 6640,
+        "\u200bTextInput": 830,
+        "\u200bSessionsPartialBanner": 830,
+        "\u200bSessionDetailBody": 830,
+        "\u200bSessionDiscoveryButton": 830,
+        "\u200bSessionMetadataPopover": 860,
+        "\u200bMetadataRow": 860,
+        "\u200bTerminalSessionChrome": 860,
+        "\u200bSessionMetadataContent": 860,
+        "\u200bText": 340,
+        "\u200bPopover": 1720,
+        "\u200bSessionActionsPopover": 860,
+        "\u200bSessionRelocationStatus": 860,
+        "Update": 498,
+        "\u200bBadge": 1,
+        "\u200bField": 94,
+        "\u200bListItem": 2374,
+        "\u200bList": 3870,
+        "\u200bItem": 1082,
+        "\u200bSegmentedControl": 857,
+        "\u200bTerminalReviewAction": 857,
+        "Promise Resolved": 1,
+        "\u200bTerminalZoomButton": 1692,
+        "\u200bTooltip": 846,
+        "\u200bHeading": 18,
+        "Cascading Update": 27,
+        "\u200bToken": 28,
+        "Unmount": 2,
+        "\u200bStatusDot": 12
+      },
+      "sizes": [
+        {
+          "name": "Update Blocked",
+          "bytes": 131
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bLayoutPanel",
+          "bytes": 248
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 242
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bFleetControlFrame",
+          "bytes": 61194
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSessionsPartialBanner",
+          "bytes": 61107
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bLayout",
+          "bytes": 316
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "Update Blocked",
+          "bytes": 167
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSideNav",
+          "bytes": 445
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 258
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bLayoutPanel",
+          "bytes": 163
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bSessionsView",
+          "bytes": 61142
+        },
+        {
+          "name": "\u200bSessionsPartialBanner",
+          "bytes": 61107
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 262
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 278
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 241
+        },
+        {
+          "name": "\u200bLayoutContent",
+          "bytes": 250
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bLayoutHeader",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 262
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bListItem",
+          "bytes": 401
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bTextInput",
+          "bytes": 274
+        }
+      ],
+      "receivedAt": 1790773280.92383
+    },
+    {
+      "at": 120956,
+      "desktop": true,
+      "count": 309075,
+      "marks": 0,
+      "counts": {
+        "Update Blocked": 55,
+        "Reconnect": 4,
+        "Mount": 44,
+        "\u200bFleetControlFrame": 1066,
+        "\u200bHostHumanActionsProvider": 1066,
+        "\u200bAppShell": 1066,
+        "\u200bRootConversationShell": 1066,
+        "\u200bButton": 48498,
+        "\u200bAreaProvider": 6396,
+        "\u200bHStack": 29846,
+        "\u200bIconButton": 33291,
+        "\u200bLayout": 3198,
+        "\u200bProductTopNav": 1066,
+        "\u200bStackItem": 9788,
+        "\u200bLayoutHeader": 3284,
+        "\u200bStack": 53047,
+        "\u200bSideNavSection": 3654,
+        "\u200bSideNavItem": 12180,
+        "\u200bLayoutPanel": 2132,
+        "\u200bWorkspaceSideNav": 1066,
+        "\u200bSideNav": 1218,
+        "\u200bNavItemElement": 12180,
+        "\u200bSessionListPanel": 1066,
+        "\u200bVStack": 40242,
+        "\u200bLayoutContent": 3198,
+        "\u200bSessionsView": 1066,
+        "\u200bWorkspaceSurface": 8528,
+        "\u200bSessionsPartialBanner": 1066,
+        "\u200bTextInput": 1066,
+        "\u200bSessionDetailBody": 1066,
+        "\u200bSessionDiscoveryButton": 1066,
+        "\u200bSessionMetadataPopover": 1109,
+        "\u200bMetadataRow": 1109,
+        "\u200bTerminalSessionChrome": 1109,
+        "\u200bSessionMetadataContent": 1109,
+        "\u200bText": 470,
+        "\u200bPopover": 2218,
+        "\u200bSessionRelocationStatus": 1109,
+        "\u200bSessionActionsPopover": 1109,
+        "Update": 655,
+        "\u200bBadge": 1,
+        "\u200bField": 124,
+        "\u200bListItem": 3250,
+        "\u200bList": 5045,
+        "\u200bItem": 1462,
+        "\u200bSegmentedControl": 1106,
+        "\u200bTerminalReviewAction": 1106,
+        "Promise Resolved": 1,
+        "\u200bTooltip": 1095,
+        "\u200bTerminalZoomButton": 2190,
+        "\u200bHeading": 29,
+        "Cascading Update": 41,
+        "\u200bToken": 35,
+        "Unmount": 5,
+        "\u200bStatusDot": 13
+      },
+      "sizes": [
+        {
+          "name": "Update Blocked",
+          "bytes": 131
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 172
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bListItem",
+          "bytes": 401
+        },
+        {
+          "name": "\u200bFleetControlFrame",
+          "bytes": 61194
+        },
+        {
+          "name": "\u200bSessionMetadataPopover",
+          "bytes": 3577
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bSessionMetadataPopover",
+          "bytes": 3577
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 404
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 266
+        },
+        {
+          "name": "\u200bItem",
+          "bytes": 482
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 272
+        },
+        {
+          "name": "\u200bAppShell",
+          "bytes": 396
+        },
+        {
+          "name": "\u200bMetadataRow",
+          "bytes": 214
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 267
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 358
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 255
+        },
+        {
+          "name": "\u200bTerminalZoomButton",
+          "bytes": 223
+        },
+        {
+          "name": "\u200bTerminalSessionChrome",
+          "bytes": 3907
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 241
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 242
+        },
+        {
+          "name": "\u200bSessionMetadataPopover",
+          "bytes": 3577
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bLayoutContent",
+          "bytes": 165
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bNavItemElement",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bWorkspaceSurface",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 242
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 362
+        },
+        {
+          "name": "\u200bSideNavSection",
+          "bytes": 166
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 259
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 358
+        },
+        {
+          "name": "\u200bSegmentedControl",
+          "bytes": 261
+        },
+        {
+          "name": "\u200bSessionListPanel",
+          "bytes": 61191
+        },
+        {
+          "name": "\u200bSideNavItem",
+          "bytes": 212
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bAreaProvider",
+          "bytes": 164
+        },
+        {
+          "name": "\u200bVStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 358
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bItem",
+          "bytes": 482
+        },
+        {
+          "name": "\u200bHStack",
+          "bytes": 158
+        },
+        {
+          "name": "\u200bIconButton",
+          "bytes": 263
+        },
+        {
+          "name": "\u200bStack",
+          "bytes": 157
+        },
+        {
+          "name": "\u200bPopover",
+          "bytes": 249
+        },
+        {
+          "name": "\u200bLayoutContent",
+          "bytes": 165
+        },
+        {
+          "name": "\u200bButton",
+          "bytes": 168
+        },
+        {
+          "name": "\u200bStackItem",
+          "bytes": 161
+        }
+      ],
+      "receivedAt": 1790773310.936623
+    }
+  ],
+  "after": [
+    {
+      "at": 1368,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773322.2300851
+    },
+    {
+      "at": 31372,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773352.240143
+    },
+    {
+      "at": 61372,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773382.231494
+    },
+    {
+      "at": 91373,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773412.233304
+    },
+    {
+      "at": 121374.00000000001,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773442.234564
+    },
+    {
+      "at": 151379,
+      "desktop": true,
+      "count": 0,
+      "marks": 0,
+      "counts": {},
+      "sizes": [],
+      "receivedAt": 1790773472.240501
+    }
+  ],
+  "fix": "Development-only PerformanceObserver clears measures with React Components or Scheduler track metadata after delivery.",
+  "validation": [
+    "Live existing desktop WebKit renderer and actual fleet connection; no provider adapter changed or provider work dispatched",
+    "3 tests using Bun real Performance APIs pass",
+    "TypeScript typecheck passes",
+    "Focused ESLint passes",
+    "Production control build passes; cleanup and diagnostic endpoint absent from production JS"
+  ],
+  "limits": [
+    "Probe insertion caused development page reloads; before/after are separate page lifetimes in the same renderer PID",
+    "Original bloated process still has approximately 14\u201315 GB footprint; full OS memory recovery and fresh-process long-duration baseline remain unverified",
+    "Only the unbounded React timing buffer is addressed; allocation churn per render remains"
+  ]
+}

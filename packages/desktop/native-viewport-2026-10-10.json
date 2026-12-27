@@ -1,0 +1,37 @@
+{
+  "phases": [
+    {
+      "phase": "initial",
+      "cols": 137,
+      "rows": 44
+    },
+    {
+      "phase": "resized",
+      "cols": 99,
+      "rows": 29
+    },
+    {
+      "phase": "hidden",
+      "cols": 80,
+      "rows": 24
+    },
+    {
+      "phase": "restored",
+      "cols": 70,
+      "rows": 21
+    },
+    {
+      "phase": "closed",
+      "cols": 80,
+      "rows": 24
+    }
+  ],
+  "outputFrames": 6,
+  "nativeOutputCopies": 0,
+  "scope": "Real GhosttyKit/AppKit, rmux and daemon viewport arbiter; browser WebSocket protocol client; isolated shell workload",
+  "remainingViewers": 0,
+  "ghosttyRevision": "9f62873bf195e4d8a762d768a1405a5f2f7b1697",
+  "architecture": "arm64",
+  "transport": "native AppKit GhosttyKit, real rmux and daemon WebSocket arbiter",
+  "date": "2026-10-09T19:17:04.934Z"
+}
